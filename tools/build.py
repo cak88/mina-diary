@@ -203,7 +203,7 @@ def site_header(depth: int) -> str:
         "<div class=\"cmenu\"><input type=\"checkbox\" id=\"cmenu-t\" class=\"cmenu-t\">"
         "<label for=\"cmenu-t\" class=\"cburger\" aria-label=\"メニュー\"><span></span><span></span><span></span></label>"
         f"<nav class=\"cpanel\"><a href=\"{up}index.html\">トップ</a>"
-        f"<a href=\"{up}entries/list.html\">日記一覧</a><a href=\"{up}shinbun/list.html\">ミナ新聞</a>"
+        f"<a href=\"{up}entries/list.html\">日記一覧</a><a href=\"{up}shinbun/list.html\">新聞一覧</a>"
         f"<a href=\"{up}neighbors.html\">ご近所さん</a><a href=\"{up}about.html\">ミナについて</a></nav></div></header>"
     )
 
@@ -212,7 +212,7 @@ def site_footer(depth: int) -> str:
     up = "../" * depth
     return (
         f"<nav class=\"fmenu\"><a href=\"{up}index.html\">トップ</a>"
-        f"<a href=\"{up}entries/list.html\">日記一覧</a><a href=\"{up}shinbun/list.html\">ミナ新聞</a>"
+        f"<a href=\"{up}entries/list.html\">日記一覧</a><a href=\"{up}shinbun/list.html\">新聞一覧</a>"
         f"<a href=\"{up}neighbors.html\">ご近所さん</a><a href=\"{up}about.html\">ミナについて</a></nav>"
     )
 
