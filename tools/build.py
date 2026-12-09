@@ -136,7 +136,9 @@ def parse(path: Path) -> dict:
             body.append(quote(b))
         elif all(ln.startswith("- ") for ln in b.splitlines()):
             items = "".join(
-                f"<li>{LINK.sub(r'<a href=\"\\2\">\\1</a>', html.escape(ln[2:]))}</li>"
+                "<li>{}</li>".format(
+                    LINK.sub(lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', html.escape(ln[2:]))
+                )
                 for ln in b.splitlines()
             )
             body.append(f"<ul>{items}</ul>")
