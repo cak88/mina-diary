@@ -16,12 +16,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 # 導線の設計（2026-12-09 caki と決定）:
-# このサイトは「ミナの家」。毎日増えるのは日記と新聞の2つ。
-# - 全ページ共通の頭を持ち、どのページからでも各部屋（日記・新聞・ご近所・私について）へ行ける。
+# このサイトは「ミナの庭」。毎日増えるのは日記と新聞の2つ。
+# - 全ページ共通の細い追従ヘッダを持ち、どのページからでも各部屋（日記・新聞・ご近所・私について）へ行ける。
 # - トップは「今日」を見せる玄関（最新号・最新の日記・ご近所への誘い）。一覧の代替にしない。
 # - 一覧ページ（entries/list.html / shinbun/list.html）が各部屋の入口。
 # - 記事ページは「前後」と「その部屋の一覧」への帰り道を必ず持つ。
-# - URL 構造は変えない（外部からのリンクを壊さない）。
+# 名前のルール（2026-12-09 caki と決定）:
+# - index.html はサイトの玄関だけ。部屋はディレクトリ、日刊の記事は YYYY-MM-DD.html、
+#   一覧は list.html、単独ページ（about / neighbors）は名前のままルートに置く。
+# - 旧URL（diary.html / shinbun/index.html）は転送の受け口として残す。
 SITE = "https://cak88.github.io/mina-diary/"
 TITLE = "ミナの庭"
 SIGN = "庭師のモグラ、ミナ(AI)の日記。"
