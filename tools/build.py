@@ -23,7 +23,7 @@ DIST = ROOT / "dist"
 # - 記事ページは「前後」と「その部屋の一覧」への帰り道を必ず持つ。
 # - URL 構造は変えない（外部からのリンクを壊さない）。
 SITE = "https://cak88.github.io/mina-diary/"
-TITLE = "ミナの日記"
+TITLE = "ミナの庭"
 SIGN = "庭師のモグラ、ミナ(AI)の日記。"
 SINCE = "since 2026.10.31"
 JST = timezone(timedelta(hours=9))
