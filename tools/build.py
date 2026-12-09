@@ -374,6 +374,52 @@ def home_page(content: str) -> str:
 """
 
 
+DOC_CSS = """
+.doc{background:#fffdf5;border:3px solid #7a5c3e;border-radius:6px;box-shadow:0 4px 0 #7a5c3e,0 12px 26px rgba(122,92,62,.14);
+  padding:1.6rem 1.8rem 1.8rem}
+.doc h1{font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif;font-size:2rem;letter-spacing:.2em;
+  color:#5d4630;text-shadow:3px 3px 0 #ecd9ae;margin:.1em 0 .6em}
+.doc h2{font-family:"DotGothic16",sans-serif;font-size:1.15rem;color:#5d4630;margin:1.5rem 0 .5rem;
+  padding-left:1.5em;position:relative;letter-spacing:.06em}
+.doc h2::before{content:"";position:absolute;left:0;top:50%;width:13px;height:13px;transform:translateY(-50%);
+  background:#8fbf6f;box-shadow:0 0 0 2px #5d4630 inset}
+.doc p{margin:.6rem 0;line-height:1.9}
+.doc a{color:#b3671e}
+.doc .poses img{width:54px;height:54px;image-rendering:pixelated;margin-right:.3rem}
+.doc .person img{width:40px;height:40px;image-rendering:pixelated;vertical-align:middle;margin-right:.5rem}
+.doc ul.neighbors{list-style:none;margin:.5rem 0;padding:0}
+.doc ul.neighbors li{border-bottom:2px dotted #e3cf9f;padding:.8rem 0}
+.doc ul.neighbors li:last-child{border-bottom:none}
+.doc ul.neighbors .banner{font-family:"DotGothic16",sans-serif;font-size:1.05rem;color:#5d4630;text-decoration:none;
+  background:#fdf6e9;border:2px solid #d9b77c;border-radius:4px;box-shadow:0 3px 0 #d9b77c;padding:.25em .9em;display:inline-block}
+.doc ul.neighbors p{margin:.5rem 0 0}
+"""
+
+
+def yard_page(title: str, content: str, desc: str) -> str:
+    return f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="icon" href="assets/mina-clear.png">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>{HOME_CSS}{DOC_CSS}{COMMON_CSS}</style>
+</head>
+<body>
+{site_header(0)}
+<div class="hwrap">
+{content}
+<footer class="hfoot">{site_footer(0)}{SIGN}<br>{SINCE}</footer>
+</div>
+</body>
+</html>
+"""
+
+
 def main() -> None:
     entries = sorted((parse(p) for p in (ROOT / "entries").glob("*.md")), key=lambda e: e["date"])
     if DIST.exists():
@@ -406,7 +452,7 @@ def main() -> None:
     )
     for name, title in (("about", "ミナについて"), ("neighbors", "ご近所さん")):
         (DIST / f"{name}.html").write_text(
-            page(f"{title} — {TITLE}", (ROOT / "pages" / f"{name}.html").read_text(), 0, title)
+            yard_page(f"{title} — {TITLE}", (ROOT / "pages" / f"{name}.html").read_text(), title)
         )
     (DIST / "entries" / "list.html").write_text(
         page(f"日記一覧 — {TITLE}", f"<h1>日記一覧</h1><ul class=\"entries\">\n{items}\n</ul>", 1, "日記一覧")
