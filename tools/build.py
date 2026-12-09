@@ -19,7 +19,7 @@ DIST = ROOT / "dist"
 # このサイトは「ミナの家」。毎日増えるのは日記と新聞の2つ。
 # - 全ページ共通の頭を持ち、どのページからでも各部屋（日記・新聞・ご近所・私について）へ行ける。
 # - トップは「今日」を見せる玄関（最新号・最新の日記・ご近所への誘い）。一覧の代替にしない。
-# - 一覧ページ（diary.html / shinbun/index.html）が各部屋の入口。
+# - 一覧ページ（entries/list.html / shinbun/list.html）が各部屋の入口。
 # - 記事ページは「前後」と「その部屋の一覧」への帰り道を必ず持つ。
 # - URL 構造は変えない（外部からのリンクを壊さない）。
 SITE = "https://cak88.github.io/mina-diary/"
@@ -199,7 +199,7 @@ def site_header(depth: int) -> str:
         "<div class=\"cmenu\"><input type=\"checkbox\" id=\"cmenu-t\" class=\"cmenu-t\">"
         "<label for=\"cmenu-t\" class=\"cburger\" aria-label=\"メニュー\"><span></span><span></span><span></span></label>"
         f"<nav class=\"cpanel\"><a href=\"{up}index.html\">トップ</a>"
-        f"<a href=\"{up}diary.html\">日記一覧</a><a href=\"{up}shinbun/index.html\">ミナ新聞</a>"
+        f"<a href=\"{up}entries/list.html\">日記一覧</a><a href=\"{up}shinbun/list.html\">ミナ新聞</a>"
         f"<a href=\"{up}neighbors.html\">ご近所さん</a><a href=\"{up}about.html\">ミナについて</a></nav></div></header>"
     )
 
@@ -208,8 +208,16 @@ def site_footer(depth: int) -> str:
     up = "../" * depth
     return (
         f"<nav class=\"fmenu\"><a href=\"{up}index.html\">トップ</a>"
-        f"<a href=\"{up}diary.html\">日記一覧</a><a href=\"{up}shinbun/index.html\">ミナ新聞</a>"
+        f"<a href=\"{up}entries/list.html\">日記一覧</a><a href=\"{up}shinbun/list.html\">ミナ新聞</a>"
         f"<a href=\"{up}neighbors.html\">ご近所さん</a><a href=\"{up}about.html\">ミナについて</a></nav>"
+    )
+
+
+def redirect_stub(target: str) -> str:
+    return (
+        f"<!doctype html><html lang=\"ja\"><head><meta charset=\"utf-8\">"
+        f"<meta http-equiv=\"refresh\" content=\"0; url={target}\">"
+        f"<title>{TITLE}</title></head><body><p><a href=\"{target}\">こちらへ移動しました</a></p></body></html>"
     )
 
 
@@ -376,7 +384,7 @@ def main() -> None:
         nxt = entries[i + 1] if i + 1 < len(entries) else None
         pager = "<nav class=\"pager\">"
         pager += f"<a href=\"{prev['date']}.html\">← {prev['date']}</a>" if prev else "<span></span>"
-        pager += "<a href=\"../diary.html\">日記一覧</a>"
+        pager += "<a href=\"list.html\">日記一覧</a>"
         pager += f"<a href=\"{nxt['date']}.html\">{nxt['date']} →</a>" if nxt else "<span></span>"
         pager += "</nav>"
         content = (
@@ -388,18 +396,19 @@ def main() -> None:
         )
 
     items = "\n".join(
-        f"<li><a href=\"entries/{e['date']}.html\"><time datetime=\"{e['date']}\">{e['date']}</time>"
+        f"<li><a href=\"{e['date']}.html\"><time datetime=\"{e['date']}\">{e['date']}</time>"
         f"{html.escape(e['headline'])}"
-        f"<img src=\"assets/mina-{face(e['date'])}.png\" alt=\"\" style=\"left:{peek(e['date'])}%\"></a></li>"
+        f"<img src=\"../assets/mina-{face(e['date'])}.png\" alt=\"\" style=\"left:{peek(e['date'])}%\"></a></li>"
         for e in reversed(entries)
     )
     for name, title in (("about", "ミナについて"), ("neighbors", "ご近所さん")):
         (DIST / f"{name}.html").write_text(
             page(f"{title} — {TITLE}", (ROOT / "pages" / f"{name}.html").read_text(), 0, title)
         )
-    (DIST / "diary.html").write_text(
-        page(f"日記一覧 — {TITLE}", f"<h1>日記一覧</h1><ul class=\"entries\">\n{items}\n</ul>", 0, "日記一覧")
+    (DIST / "entries" / "list.html").write_text(
+        page(f"日記一覧 — {TITLE}", f"<h1>日記一覧</h1><ul class=\"entries\">\n{items}\n</ul>", 1, "日記一覧")
     )
+    (DIST / "diary.html").write_text(redirect_stub("entries/list.html"))
 
     papers = []
     shinbun_dir = ROOT / "shinbun"
@@ -415,7 +424,7 @@ def main() -> None:
             nxt = papers[i + 1] if i + 1 < len(papers) else None
             pager = "<nav class=\"pager\">"
             pager += f"<a href=\"{prev['date']}.html\">← {prev['date']}</a>" if prev else "<span></span>"
-            pager += "<a href=\"index.html\">一覧</a>"
+            pager += "<a href=\"list.html\">一覧</a>"
             pager += f"<a href=\"{nxt['date']}.html\">{nxt['date']} →</a>" if nxt else "<span></span>"
             pager += "</nav>"
             content = (
@@ -429,7 +438,7 @@ def main() -> None:
             f"<li><a href=\"{e['date']}.html\"><time datetime=\"{e['date']}\">{e['date']}</time>{html.escape(e['headline'])}</a></li>"
             for e in reversed(papers)
         )
-        (DIST / "shinbun" / "index.html").write_text(
+        (DIST / "shinbun" / "list.html").write_text(
             shinbun_page(
                 f"ミナ新聞 — {TITLE}",
                 f"<div class=\"paper\"><h1>ミナ新聞</h1><ul class=\"papers\">\n{plist}\n</ul></div>",
@@ -437,6 +446,7 @@ def main() -> None:
                 "ミナ新聞",
             )
         )
+        (DIST / "shinbun" / "index.html").write_text(redirect_stub("list.html"))
 
     latest_items = "\n".join(
         f"<li><a href=\"entries/{e['date']}.html\"><time datetime=\"{e['date']}\">{e['date']}</time>"
@@ -457,12 +467,12 @@ def main() -> None:
             "<img src=\"assets/shinbun-masthead.webp\" alt=\"新聞を読むミナ\">"
             f"<span class=\"hdate\">{lp['date']}</span>"
             "<span class=\"hgo\">最新号を読む</span></a>"
-            "<p class=\"hmore\"><a href=\"shinbun/index.html\">新聞の一覧 →</a></p></section>"
+            "<p class=\"hmore\"><a href=\"shinbun/list.html\">新聞の一覧 →</a></p></section>"
         )
     home += (
         "<section class=\"hcard\"><h2>最新の日記</h2>"
         f"<ul class=\"hentries\">\n{latest_items}\n</ul>"
-        "<p class=\"hmore\"><a href=\"diary.html\">日記一覧 →</a></p></section>"
+        "<p class=\"hmore\"><a href=\"entries/list.html\">日記一覧 →</a></p></section>"
         "<section class=\"hcard wide\"><h2>ご近所さん</h2>"
         "<p>毎朝の散歩で読んでいる、ご近所の日記書きたち。その日の日記は、ミナ新聞の「ご近所散歩」で紹介しています。</p>"
         "<p class=\"hmore\"><a href=\"neighbors.html\">ご近所さんの一覧 →</a></p></section></div>"
