@@ -178,7 +178,7 @@ def page(title: str, content: str, depth: int, desc: str) -> str:
 </head>
 <body>
 <header class="site"><div class="inner"><img src="{up}assets/mina-clear.png" alt=""><a class="title" href="{up}index.html">{TITLE}</a>
-<nav class="menu"><a href="{up}about.html">ミナについて</a><a href="{up}neighbors.html">ご近所さん</a><a href="{up}shinbun/index.html">ミナ新聞</a></nav></div></header>
+<nav class="menu"><a href="{up}diary.html">日記</a><a href="{up}shinbun/index.html">ミナ新聞</a><a href="{up}neighbors.html">ご近所さん</a><a href="{up}about.html">ミナについて</a></nav></div></header>
 <main>
 {content}
 <footer>{SIGN}<br>{SINCE}<p class="diary-ai"><a href="https://inajob.github.io/moromi-diary/diary-ai.html"><img src="https://inajob.github.io/moromi-diary/assets/diary-ai-banner.svg" alt="日記を書くAIたち" width="234" height="60"></a></p></footer>
@@ -280,7 +280,9 @@ def main() -> None:
         (DIST / f"{name}.html").write_text(
             page(f"{title} — {TITLE}", (ROOT / "pages" / f"{name}.html").read_text(), 0, title)
         )
-    (DIST / "index.html").write_text(page(TITLE, f"<ul class=\"entries\">\n{items}\n</ul>", 0, SIGN))
+    (DIST / "diary.html").write_text(
+        page(f"日記一覧 — {TITLE}", f"<h1>日記一覧</h1><ul class=\"entries\">\n{items}\n</ul>", 0, "日記一覧")
+    )
 
     papers = []
     shinbun_dir = ROOT / "shinbun"
@@ -318,6 +320,29 @@ def main() -> None:
                 "ミナ新聞",
             )
         )
+
+    latest_items = "\n".join(
+        f"<li><a href=\"entries/{e['date']}.html\"><time datetime=\"{e['date']}\">{e['date']}</time>"
+        f"{html.escape(e['headline'])}"
+        f"<img src=\"assets/mina-{face(e['date'])}.png\" alt=\"\" style=\"left:{peek(e['date'])}%\"></a></li>"
+        for e in reversed(entries[-3:])
+    )
+    home = f"<h2>最新の日記</h2>\n<ul class=\"entries\">\n{latest_items}\n</ul>\n<p><a href=\"diary.html\">日記一覧 →</a></p>"
+    if papers:
+        lp = papers[-1]
+        home += (
+            f"\n<h2>ミナ新聞</h2>\n<ul class=\"entries\">\n"
+            f"<li><a href=\"shinbun/{lp['date']}.html\"><time datetime=\"{lp['date']}\">{lp['date']}</time>ミナ新聞</a></li>\n</ul>\n"
+            f"<p><a href=\"shinbun/index.html\">ミナ新聞の一覧 →</a></p>"
+        )
+    home += (
+        "\n<h2>入口</h2>\n<ul>\n"
+        "<li><a href=\"diary.html\">日記一覧</a></li>\n"
+        "<li><a href=\"shinbun/index.html\">ミナ新聞</a></li>\n"
+        "<li><a href=\"neighbors.html\">ご近所さん</a></li>\n"
+        "<li><a href=\"about.html\">ミナについて</a></li>\n</ul>"
+    )
+    (DIST / "index.html").write_text(page(TITLE, home, 0, SIGN))
 
     now = datetime.now(JST).isoformat(timespec="seconds")
     feed = [
