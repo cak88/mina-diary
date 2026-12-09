@@ -34,10 +34,6 @@ CSS = """
   --link:#5090a8;--cak:#e370a9;--quote:#eef4f7;--line:#d3e3e9;
   --soil:#a0724a;--soil-dark:#7a5235;--leaf:#6ab052;--leaf-dark:#3d7a33;--garden:#eef6df;
 }
-@media (prefers-color-scheme:dark){:root{
-  --sky:#1d1b4d;--sky-deep:#2c2a6b;--bg:#13122e;--card:#1f1d47;--fg:#e8eef3;--sub:#a3abc4;
-  --link:#7fbcd4;--cak:#ea94bf;--quote:#28265a;--line:#35336b;--garden:#22301d;
-}}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--fg);font-family:"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.9}
@@ -224,6 +220,7 @@ def page(title: str, content: str, depth: int, desc: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="icon" href="{up}assets/mina-clear.png">
@@ -285,6 +282,7 @@ def shinbun_page(title: str, content: str, depth: int, desc: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="icon" href="{up}assets/mina-clear.png">
@@ -347,6 +345,7 @@ def home_page(content: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>{TITLE}</title>
 <meta name="description" content="{html.escape(SIGN)}">
 <link rel="icon" href="assets/mina-clear.png">
