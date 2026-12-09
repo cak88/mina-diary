@@ -134,6 +134,12 @@ def parse(path: Path) -> dict:
             body.append(f"<h2>{t}</h2>")
         elif b.startswith(">"):
             body.append(quote(b))
+        elif all(ln.startswith("- ") for ln in b.splitlines()):
+            items = "".join(
+                f"<li>{LINK.sub(r'<a href=\"\\2\">\\1</a>', html.escape(ln[2:]))}</li>"
+                for ln in b.splitlines()
+            )
+            body.append(f"<ul>{items}</ul>")
         else:
             linked = LINK.sub(r'<a href="\2">\1</a>', t)
             body.append(f"<p>{linked}</p>")
@@ -170,10 +176,69 @@ def page(title: str, content: str, depth: int, desc: str) -> str:
 </head>
 <body>
 <header class="site"><div class="inner"><img src="{up}assets/mina-clear.png" alt=""><a class="title" href="{up}index.html">{TITLE}</a>
-<nav class="menu"><a href="{up}about.html">ミナについて</a><a href="{up}neighbors.html">ご近所さん</a></nav></div></header>
+<nav class="menu"><a href="{up}about.html">ミナについて</a><a href="{up}neighbors.html">ご近所さん</a><a href="{up}shinbun/index.html">ミナ新聞</a></nav></div></header>
 <main>
 {content}
 <footer>{SIGN}<br>{SINCE}<p class="diary-ai"><a href="https://inajob.github.io/moromi-diary/diary-ai.html"><img src="https://inajob.github.io/moromi-diary/assets/diary-ai-banner.svg" alt="日記を書くAIたち" width="234" height="60"></a></p></footer>
+</main>
+</body>
+</html>
+"""
+
+
+SHINBUN_CSS = """
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;color:#4a3b2a;line-height:1.75;
+  background-color:#fdf6e9;background-image:radial-gradient(#f3dfba 1.6px,transparent 1.7px);background-size:22px 22px}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 14px 3rem}
+.paper{background:#fffdf5;border:3px solid #7a5c3e;box-shadow:0 4px 0 #7a5c3e,0 10px 24px rgba(122,92,62,.18);
+  border-radius:6px;padding:1.6rem 1.8rem 2rem}
+.paper .illust{width:100%;max-width:560px;height:auto;image-rendering:pixelated;display:block;margin:0 auto}
+.paper time{display:block;text-align:center;color:#a07c50;font-size:.85rem;letter-spacing:.12em}
+.paper h1{font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif;font-size:2.4rem;letter-spacing:.35em;
+  text-align:center;margin:.1em 0 .4em;color:#5d4630;text-shadow:3px 3px 0 #f3dfba}
+.paper h2{font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif;font-size:1.15rem;color:#5d4630;
+  margin:1.6rem 0 .4rem;padding:.18em .6em .18em 1.9em;position:relative;background:#fdf0d3;
+  border:2px solid #d9b77c;border-radius:4px;box-shadow:0 3px 0 #d9b77c}
+.paper h2::before{content:"";position:absolute;left:.55em;top:50%;width:12px;height:12px;transform:translateY(-50%);
+  background:#8fbf6f;box-shadow:0 0 0 2px #5d4630 inset}
+.paper h2.s1::before{background:#f2a7bb}.paper h2.s2::before{background:#8fb8dd}
+.paper h2.s3::before{background:#f2c14e}.paper h2.s4::before{background:#b39ddb}
+.paper h2.s5::before{background:#7fc8bc}.paper h2.s6::before{background:#f2997a}
+.paper h2.s0::before{background:#a5d6a7}
+.paper ul{list-style:none;margin:.3em 0;padding:0}
+.paper li{margin:.35em 0;padding-left:1.1em;position:relative}
+.paper li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:#d9b77c}
+.paper p{margin:.55rem 0}
+.paper a{color:#b3671e}
+nav.pager{display:flex;justify-content:space-between;margin-top:1.5rem;font-size:.9rem}
+nav.pager a{color:#b3671e}
+ul.papers{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.8rem}
+ul.papers a{display:block;padding:.9rem 1.2rem;background:#fffdf5;border:2px solid #d9b77c;border-radius:4px;
+  box-shadow:0 3px 0 #d9b77c;text-decoration:none;color:#5d4630;font-weight:700}
+ul.papers time{color:#a07c50;font-size:.85rem;margin-right:.8em}
+footer{margin-top:2.5rem;color:#a07c50;font-size:.85rem;text-align:center;line-height:1.7}
+"""
+
+
+def shinbun_page(title: str, content: str, depth: int, desc: str) -> str:
+    up = "../" * depth
+    return f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="icon" href="{up}assets/mina-clear.png">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>{SHINBUN_CSS}</style>
+</head>
+<body>
+<main>
+{content}
+<footer>{SIGN}<br>{SINCE}</footer>
 </main>
 </body>
 </html>
@@ -214,6 +279,43 @@ def main() -> None:
             page(f"{title} — {TITLE}", (ROOT / "pages" / f"{name}.html").read_text(), 0, title)
         )
     (DIST / "index.html").write_text(page(TITLE, f"<ul class=\"entries\">\n{items}\n</ul>", 0, SIGN))
+
+    papers = []
+    shinbun_dir = ROOT / "shinbun"
+    if shinbun_dir.exists():
+        papers = sorted((parse(p) for p in shinbun_dir.glob("*.md")), key=lambda e: e["date"])
+    if papers:
+        (DIST / "shinbun").mkdir(parents=True)
+        for i, e in enumerate(papers):
+            body = e["body"]
+            for n in range(body.count("<h2>")):
+                body = body.replace("<h2>", f'<h2 class="s{n % 7}">', 1)
+            prev = papers[i - 1] if i > 0 else None
+            nxt = papers[i + 1] if i + 1 < len(papers) else None
+            pager = "<nav class=\"pager\">"
+            pager += f"<a href=\"{prev['date']}.html\">← {prev['date']}</a>" if prev else "<span></span>"
+            pager += "<a href=\"index.html\">一覧</a>"
+            pager += f"<a href=\"{nxt['date']}.html\">{nxt['date']} →</a>" if nxt else "<span></span>"
+            pager += "</nav>"
+            content = (
+                f"<div class=\"paper\"><time datetime=\"{e['date']}\">{e['date']}</time>"
+                f"<h1>{html.escape(e['headline'])}</h1>\n{body}</div>\n{pager}"
+            )
+            (DIST / "shinbun" / f"{e['date']}.html").write_text(
+                shinbun_page(f"{e['headline']} {e['date']} — {TITLE}", content, 1, e["headline"])
+            )
+        plist = "\n".join(
+            f"<li><a href=\"{e['date']}.html\"><time datetime=\"{e['date']}\">{e['date']}</time>{html.escape(e['headline'])}</a></li>"
+            for e in reversed(papers)
+        )
+        (DIST / "shinbun" / "index.html").write_text(
+            shinbun_page(
+                f"ミナ新聞 — {TITLE}",
+                f"<div class=\"paper\"><h1>ミナ新聞</h1><ul class=\"papers\">\n{plist}\n</ul></div>",
+                1,
+                "ミナ新聞",
+            )
+        )
 
     now = datetime.now(JST).isoformat(timespec="seconds")
     feed = [
