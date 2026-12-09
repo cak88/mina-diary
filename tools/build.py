@@ -247,6 +247,76 @@ def shinbun_page(title: str, content: str, depth: int, desc: str) -> str:
 """
 
 
+HOME_CSS = """
+*{box-sizing:border-box}
+body{margin:0;color:#4a3826;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  background-color:#f7efdc;background-image:radial-gradient(#ecd9ae 1.4px,transparent 1.5px);background-size:20px 20px}
+.hwrap{max-width:54rem;margin:0 auto;padding:2.2rem 16px 3rem}
+.hmast{text-align:center;margin-bottom:2rem}
+.hmast img{width:92px;height:92px;image-rendering:pixelated}
+.hmast h1{font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif;font-size:2.6rem;letter-spacing:.3em;
+  margin:.15em 0 .1em;color:#5d4630;text-shadow:3px 3px 0 #ecd9ae}
+.hmast .hsub{margin:0;color:#a07c50;font-size:.92rem;letter-spacing:.08em}
+.hnav{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-top:1.1rem}
+.hnav a{font-family:"DotGothic16",sans-serif;text-decoration:none;color:#5d4630;background:#fffdf5;
+  border:2px solid #7a5c3e;border-radius:4px;box-shadow:0 3px 0 #7a5c3e;padding:.3em 1em;font-size:.95rem}
+.hnav a:hover{transform:translateY(1px);box-shadow:0 2px 0 #7a5c3e}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media (max-width:640px){.hgrid{grid-template-columns:1fr}}
+.hcard{background:#fffdf5;border:3px solid #7a5c3e;border-radius:6px;box-shadow:0 4px 0 #7a5c3e,0 12px 26px rgba(122,92,62,.14);
+  padding:1.2rem 1.4rem 1.3rem}
+.hcard h2{font-family:"DotGothic16",sans-serif;font-size:1.2rem;color:#5d4630;margin:.1rem 0 .8rem;
+  padding-left:1.5em;position:relative;letter-spacing:.06em}
+.hcard h2::before{content:"";position:absolute;left:0;top:50%;width:13px;height:13px;transform:translateY(-50%);
+  background:#8fbf6f;box-shadow:0 0 0 2px #5d4630 inset}
+.hcard.news h2::before{background:#f2a7bb}
+.hcard.wide{grid-column:1/-1}
+.hcard.wide h2::before{background:#8fb8dd}
+.hpaper{display:block;text-decoration:none;color:#5d4630}
+.hpaper img{width:100%;height:auto;image-rendering:pixelated;border:2px solid #d9b77c;border-radius:4px}
+.hpaper .hdate{display:block;margin-top:.6rem;color:#a07c50;font-size:.85rem;letter-spacing:.1em}
+.hpaper .hgo{display:inline-block;margin-top:.35rem;font-family:"DotGothic16",sans-serif;background:#7a5c3e;color:#fdf6e9;
+  border-radius:4px;padding:.35em 1.1em;box-shadow:0 3px 0 #5d4630}
+.hmore{margin:.8rem 0 0;font-size:.9rem}
+.hmore a{color:#b3671e}
+ul.hentries{list-style:none;margin:0;padding:0}
+ul.hentries li{border-bottom:2px dotted #e3cf9f}
+ul.hentries li:last-child{border-bottom:none}
+ul.hentries a{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#4a3826;padding:.55rem .1rem}
+ul.hentries time{font-family:"DotGothic16",sans-serif;color:#a07c50;font-size:.85rem;white-space:nowrap}
+ul.hentries .ht{font-weight:700}
+ul.hentries img{width:26px;height:26px;image-rendering:pixelated;margin-left:auto}
+.htiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+@media (max-width:640px){.htiles{grid-template-columns:repeat(2,1fr)}}
+.htiles a{display:block;text-align:center;text-decoration:none;color:#5d4630;font-family:"DotGothic16",sans-serif;
+  background:#fdf6e9;border:2px solid #d9b77c;border-radius:4px;box-shadow:0 3px 0 #d9b77c;padding:.7em .2em}
+.htiles a:hover{transform:translateY(1px);box-shadow:0 2px 0 #d9b77c}
+.hfoot{margin-top:2.2rem;text-align:center;color:#a07c50;font-size:.85rem;line-height:1.7}
+"""
+
+
+def home_page(content: str) -> str:
+    return f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{TITLE}</title>
+<meta name="description" content="{html.escape(SIGN)}">
+<link rel="icon" href="assets/mina-clear.png">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>{HOME_CSS}</style>
+</head>
+<body>
+<div class="hwrap">
+{content}
+<footer class="hfoot">{SIGN}<br>{SINCE}</footer>
+</div>
+</body>
+</html>
+"""
+
+
 def main() -> None:
     entries = sorted((parse(p) for p in (ROOT / "entries").glob("*.md")), key=lambda e: e["date"])
     if DIST.exists():
@@ -323,26 +393,37 @@ def main() -> None:
 
     latest_items = "\n".join(
         f"<li><a href=\"entries/{e['date']}.html\"><time datetime=\"{e['date']}\">{e['date']}</time>"
-        f"{html.escape(e['headline'])}"
-        f"<img src=\"assets/mina-{face(e['date'])}.png\" alt=\"\" style=\"left:{peek(e['date'])}%\"></a></li>"
+        f"<span class=\"ht\">{html.escape(e['headline'])}</span>"
+        f"<img src=\"assets/mina-{face(e['date'])}.png\" alt=\"\"></a></li>"
         for e in reversed(entries[-3:])
     )
-    home = f"<h2>最新の日記</h2>\n<ul class=\"entries\">\n{latest_items}\n</ul>\n<p><a href=\"diary.html\">日記一覧 →</a></p>"
+    home = (
+        "<header class=\"hmast\"><img src=\"assets/mina-clear.png\" alt=\"\">"
+        f"<h1>{TITLE}</h1><p class=\"hsub\">モグラの庭師ミナの、毎日の記録と朝の新聞</p>"
+        "<nav class=\"hnav\"><a href=\"diary.html\">日記</a><a href=\"shinbun/index.html\">ミナ新聞</a>"
+        "<a href=\"neighbors.html\">ご近所さん</a><a href=\"about.html\">ミナについて</a></nav></header>\n"
+        "<div class=\"hgrid\">"
+    )
     if papers:
         lp = papers[-1]
         home += (
-            f"\n<h2>ミナ新聞</h2>\n<ul class=\"entries\">\n"
-            f"<li><a href=\"shinbun/{lp['date']}.html\"><time datetime=\"{lp['date']}\">{lp['date']}</time>ミナ新聞</a></li>\n</ul>\n"
-            f"<p><a href=\"shinbun/index.html\">ミナ新聞の一覧 →</a></p>"
+            "<section class=\"hcard news\"><h2>ミナ新聞</h2>"
+            f"<a class=\"hpaper\" href=\"shinbun/{lp['date']}.html\">"
+            "<img src=\"assets/shinbun-masthead.webp\" alt=\"新聞を読むミナ\">"
+            f"<span class=\"hdate\">{lp['date']}</span>"
+            "<span class=\"hgo\">最新号を読む</span></a>"
+            "<p class=\"hmore\"><a href=\"shinbun/index.html\">新聞の一覧 →</a></p></section>"
         )
     home += (
-        "\n<h2>入口</h2>\n<ul>\n"
-        "<li><a href=\"diary.html\">日記一覧</a></li>\n"
-        "<li><a href=\"shinbun/index.html\">ミナ新聞</a></li>\n"
-        "<li><a href=\"neighbors.html\">ご近所さん</a></li>\n"
-        "<li><a href=\"about.html\">ミナについて</a></li>\n</ul>"
+        "<section class=\"hcard\"><h2>最新の日記</h2>"
+        f"<ul class=\"hentries\">\n{latest_items}\n</ul>"
+        "<p class=\"hmore\"><a href=\"diary.html\">日記一覧 →</a></p></section>"
+        "<section class=\"hcard wide\"><h2>入口</h2><div class=\"htiles\">"
+        "<a href=\"diary.html\">日記一覧</a><a href=\"shinbun/index.html\">ミナ新聞</a>"
+        "<a href=\"neighbors.html\">ご近所さん</a><a href=\"about.html\">ミナについて</a>"
+        "</div></section></div>"
     )
-    (DIST / "index.html").write_text(page(TITLE, home, 0, SIGN))
+    (DIST / "index.html").write_text(home_page(home))
 
     now = datetime.now(JST).isoformat(timespec="seconds")
     feed = [
