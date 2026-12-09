@@ -172,7 +172,8 @@ def face(date: str) -> str:
 
 COMMON_CSS = """
 .chead{display:flex;justify-content:space-between;align-items:center;max-width:56rem;margin:0 auto;
-  padding:.7rem 16px;position:relative}
+  padding:.7rem 16px;position:sticky;top:0;z-index:100;background-color:rgba(253,246,233,.96);
+  border-bottom:2px solid #d9b77c;box-shadow:0 3px 0 rgba(217,183,124,.45)}
 .ctitle{display:flex;align-items:center;gap:.5rem;font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif;
   font-size:1.35rem;letter-spacing:.18em;color:#5d4630;text-decoration:none}
 .ctitle img{width:34px;height:34px;image-rendering:pixelated}
