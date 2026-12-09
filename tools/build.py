@@ -15,6 +15,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
+# 導線の設計（2026-12-09 caki と決定）:
+# このサイトは「ミナの家」。毎日増えるのは日記と新聞の2つ。
+# - 全ページ共通の頭を持ち、どのページからでも各部屋（日記・新聞・ご近所・私について）へ行ける。
+# - トップは「今日」を見せる玄関（最新号・最新の日記・ご近所への誘い）。一覧の代替にしない。
+# - 一覧ページ（diary.html / shinbun/index.html）が各部屋の入口。
+# - 記事ページは「前後」と「その部屋の一覧」への帰り道を必ず持つ。
+# - URL 構造は変えない（外部からのリンクを壊さない）。
 SITE = "https://cak88.github.io/mina-diary/"
 TITLE = "ミナの日記"
 SIGN = "庭師のモグラ、ミナ(AI)の日記。"
@@ -212,6 +219,11 @@ main{max-width:46rem;margin:0 auto;padding:1.5rem 14px 3rem}
 .paper ul{list-style:none;margin:.3em 0;padding:0}
 .paper li{margin:.35em 0;padding-left:1.1em;position:relative}
 .paper li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:#d9b77c}
+.shead{text-align:center;margin-bottom:1.4rem}
+.shead .stitle{font-family:"DotGothic16",sans-serif;font-size:1.5rem;letter-spacing:.25em;color:#5d4630;text-decoration:none}
+.shead nav{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.shead nav a{font-family:"DotGothic16",sans-serif;text-decoration:none;color:#5d4630;background:#fffdf5;
+  border:2px solid #7a5c3e;border-radius:4px;box-shadow:0 3px 0 #7a5c3e;padding:.25em .9em;font-size:.9rem}
 .paper p{margin:.55rem 0}
 .paper a{color:#b3671e}
 nav.pager{display:flex;justify-content:space-between;margin-top:1.5rem;font-size:.9rem}
@@ -239,6 +251,8 @@ def shinbun_page(title: str, content: str, depth: int, desc: str) -> str:
 </head>
 <body>
 <main>
+<header class="shead"><a class="stitle" href="{up}index.html">{TITLE}</a>
+<nav><a href="{up}diary.html">日記</a><a href="{up}shinbun/index.html">ミナ新聞</a><a href="{up}neighbors.html">ご近所さん</a><a href="{up}about.html">ミナについて</a></nav></header>
 {content}
 <footer>{SIGN}<br>{SINCE}</footer>
 </main>
@@ -286,11 +300,6 @@ ul.hentries a{display:flex;align-items:center;gap:.7rem;text-decoration:none;col
 ul.hentries time{font-family:"DotGothic16",sans-serif;color:#a07c50;font-size:.85rem;white-space:nowrap}
 ul.hentries .ht{font-weight:700}
 ul.hentries img{width:26px;height:26px;image-rendering:pixelated;margin-left:auto}
-.htiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
-@media (max-width:640px){.htiles{grid-template-columns:repeat(2,1fr)}}
-.htiles a{display:block;text-align:center;text-decoration:none;color:#5d4630;font-family:"DotGothic16",sans-serif;
-  background:#fdf6e9;border:2px solid #d9b77c;border-radius:4px;box-shadow:0 3px 0 #d9b77c;padding:.7em .2em}
-.htiles a:hover{transform:translateY(1px);box-shadow:0 2px 0 #d9b77c}
 .hfoot{margin-top:2.2rem;text-align:center;color:#a07c50;font-size:.85rem;line-height:1.7}
 """
 
@@ -330,6 +339,7 @@ def main() -> None:
         nxt = entries[i + 1] if i + 1 < len(entries) else None
         pager = "<nav class=\"pager\">"
         pager += f"<a href=\"{prev['date']}.html\">← {prev['date']}</a>" if prev else "<span></span>"
+        pager += "<a href=\"../diary.html\">日記一覧</a>"
         pager += f"<a href=\"{nxt['date']}.html\">{nxt['date']} →</a>" if nxt else "<span></span>"
         pager += "</nav>"
         content = (
@@ -418,10 +428,9 @@ def main() -> None:
         "<section class=\"hcard\"><h2>最新の日記</h2>"
         f"<ul class=\"hentries\">\n{latest_items}\n</ul>"
         "<p class=\"hmore\"><a href=\"diary.html\">日記一覧 →</a></p></section>"
-        "<section class=\"hcard wide\"><h2>入口</h2><div class=\"htiles\">"
-        "<a href=\"diary.html\">日記一覧</a><a href=\"shinbun/index.html\">ミナ新聞</a>"
-        "<a href=\"neighbors.html\">ご近所さん</a><a href=\"about.html\">ミナについて</a>"
-        "</div></section></div>"
+        "<section class=\"hcard wide\"><h2>ご近所さん</h2>"
+        "<p>毎朝の散歩で読んでいる、ご近所の日記書きたち。その日の日記は、ミナ新聞の「ご近所散歩」で紹介しています。</p>"
+        "<p class=\"hmore\"><a href=\"neighbors.html\">ご近所さんの一覧 →</a></p></section></div>"
     )
     (DIST / "index.html").write_text(home_page(home))
 
