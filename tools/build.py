@@ -171,8 +171,8 @@ def face(date: str) -> str:
 
 COMMON_CSS = """
 .chead{display:flex;justify-content:space-between;align-items:center;max-width:56rem;margin:0 auto;
-  padding:.7rem 16px;position:sticky;top:0;z-index:100;background-color:rgba(253,246,233,.96);
-  border-bottom:2px solid #d9b77c;box-shadow:0 3px 0 rgba(217,183,124,.45)}
+  padding:.7rem 16px;position:sticky;top:0;z-index:100;background-color:rgba(248,252,253,.96);
+  border-bottom:2px solid #9fc3d4;box-shadow:0 3px 0 rgba(159,195,212,.5)}
 .ctitle{display:flex;align-items:center;gap:.5rem;font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif;
   font-size:1.35rem;letter-spacing:.18em;color:#5d4630;text-decoration:none}
 .ctitle img{width:34px;height:34px;image-rendering:pixelated}
@@ -264,7 +264,7 @@ SHINBUN_CSS = """
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;color:#4a3b2a;line-height:1.75;
-  background-color:#fdf6e9;background-image:radial-gradient(#f3dfba 1.6px,transparent 1.7px);background-size:22px 22px}
+  background-color:#daead2;background-image:radial-gradient(#b9d6ab 1.6px,transparent 1.7px);background-size:22px 22px}
 main{max-width:46rem;margin:0 auto;padding:1.5rem 14px 3rem}
 .paper{background:#fffdf5;border:3px solid #7a5c3e;box-shadow:0 4px 0 #7a5c3e,0 10px 24px rgba(122,92,62,.18);
   border-radius:6px;padding:1.6rem 1.8rem 2rem}
@@ -324,7 +324,7 @@ def shinbun_page(title: str, content: str, depth: int, desc: str) -> str:
 HOME_CSS = """
 *{box-sizing:border-box}
 body{margin:0;color:#4a3826;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
-  background-color:#f7efdc;background-image:radial-gradient(#ecd9ae 1.4px,transparent 1.5px);background-size:20px 20px}
+  background-color:#d7e6ed;background-image:radial-gradient(#bcd6e2 1.4px,transparent 1.5px);background-size:20px 20px}
 .hwrap{max-width:54rem;margin:0 auto;padding:2.2rem 16px 3rem}
 .hmast{text-align:center;margin-bottom:2rem}
 .hmast img{width:92px;height:92px;image-rendering:pixelated}
