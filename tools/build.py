@@ -67,8 +67,8 @@ a.banner{display:inline-block;padding:.15rem .7rem;border:2px outset var(--sky-d
 main{max-width:44rem;margin:0 auto;padding:1.75rem 16px 4rem}
 article{background:var(--card);border-radius:4px;box-shadow:0 1px 3px rgba(29,27,77,.12);padding:1.75rem 1.5rem 2rem}
 time{color:var(--sub);font-size:.85rem}
-h1{font-size:1.4rem;line-height:1.5;margin:.2rem 0 1.5rem}
-h2{font-size:1.05rem;margin:2rem 0 .4rem;display:flex;align-items:center;gap:.45rem}
+h1{font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif;font-size:1.5rem;line-height:1.5;margin:.2rem 0 1.5rem;letter-spacing:.05em}
+h2{font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif;font-size:1.1rem;margin:2rem 0 .4rem;display:flex;align-items:center;gap:.45rem;letter-spacing:.05em}
 h2::before{content:"";flex:none;width:18px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath d='M9 14V7' stroke='%233d7a33' stroke-width='1.6'/%3E%3Cpath d='M9 8C9 3 5 1 1 2c0 4 4 6 8 6z' fill='%236ab052'/%3E%3Cpath d='M9 8c0-4 3-6 8-6 0 4-4 6-8 6z' fill='%233d7a33'/%3E%3C/svg%3E") no-repeat center/contain}
 p{margin:.55rem 0}
 blockquote{margin:.9rem 0;padding:.5rem 1rem;background:var(--quote);border-left:4px solid var(--cak);border-radius:0 3px 3px 0}
