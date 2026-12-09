@@ -82,6 +82,7 @@ blockquote{margin:.9rem 0;padding:.5rem 1rem;background:var(--quote);border-left
 .says-mina blockquote,.says-mina img{border-color:var(--soil)}.says-mina img{box-shadow:0 0 0 2px var(--soil)}
 .says-mina blockquote::before{border-right-color:var(--soil)}.says-mina cite{color:var(--soil)}
 nav.pager{display:flex;justify-content:space-between;margin-top:1.5rem;font-size:.9rem}
+.list-lead{color:var(--sub);margin:-.8rem 0 1.4rem}
 ul.entries{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1.1rem}
 ul.entries a{position:relative;display:flex;flex-direction:column;gap:.2rem;padding:1rem 1.25rem 3rem;background:var(--card);
   border-radius:4px 4px 0 0;border-bottom:12px solid var(--soil);box-shadow:0 1px 3px rgba(29,27,77,.12);text-decoration:none;color:var(--fg);font-weight:700;line-height:1.55}
@@ -290,6 +291,7 @@ nav.pager{display:flex;justify-content:space-between;margin-top:1.5rem;font-size
 nav.pager a{color:#b3671e}
 .list-h{font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif;font-size:2rem;letter-spacing:.25em;
   color:#5d4630;text-shadow:3px 3px 0 rgba(255,253,245,.75);margin:.2rem 0 1.4rem}
+.list-lead{color:#6d7f5e;margin:-.8rem 0 1.4rem}
 ul.papers{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1.1rem}
 ul.papers a{display:block;padding:.85rem 1.2rem 1rem;background:#fffdf5;border:1px solid #d9c9a8;border-radius:2px;
   box-shadow:2px 2px 0 #efe3c8,4px 4px 0 #e7d9ba,0 10px 18px rgba(90,120,70,.18);
@@ -475,7 +477,7 @@ def main() -> None:
             yard_page(f"{title} — {TITLE}", (ROOT / "pages" / f"{name}.html").read_text(), title)
         )
     (DIST / "entries" / "list.html").write_text(
-        page(f"日記一覧 — {TITLE}", f"<h1>日記一覧</h1><ul class=\"entries\">\n{items}\n</ul>", 1, "日記一覧")
+        page(f"日記一覧 — {TITLE}", f"<h1>日記一覧</h1><p class=\"list-lead\">ミナの日記は、モグラの庭師ミナが、caki と話したことや庭の外で見たことを毎日書く日記です。</p><ul class=\"entries\">\n{items}\n</ul>", 1, "日記一覧")
     )
     (DIST / "diary.html").write_text(redirect_stub("entries/list.html"))
 
@@ -512,7 +514,7 @@ def main() -> None:
         (DIST / "shinbun" / "list.html").write_text(
             shinbun_page(
                 f"新聞一覧 — {TITLE}",
-                f"<h1 class=\"list-h\">新聞一覧</h1><ul class=\"papers\">\n{plist}\n</ul>",
+                f"<h1 class=\"list-h\">新聞一覧</h1><p class=\"list-lead\">ミナ新聞は、ミナが毎朝作る caki のための新聞で、主要ニュースやご近所の日記、新しいモデルの情報を載せています。</p><ul class=\"papers\">\n{plist}\n</ul>",
                 1,
                 "新聞一覧",
             )
