@@ -170,6 +170,52 @@ def face(date: str) -> str:
     return FACES[dt.date.fromisoformat(date).toordinal() % len(FACES)]
 
 
+COMMON_CSS = """
+.chead{display:flex;justify-content:space-between;align-items:center;max-width:56rem;margin:0 auto;
+  padding:.7rem 16px;position:relative}
+.ctitle{display:flex;align-items:center;gap:.5rem;font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif;
+  font-size:1.35rem;letter-spacing:.18em;color:#5d4630;text-decoration:none}
+.ctitle img{width:34px;height:34px;image-rendering:pixelated}
+.cmenu{position:relative}
+.cmenu-t{display:none}
+.cburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:9px 8px;
+  border:2px solid #7a5c3e;border-radius:4px;background:#fffdf5;box-shadow:0 3px 0 #7a5c3e}
+.cburger span{display:block;width:20px;height:3px;background:#5d4630}
+.cpanel{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fffdf5;z-index:60;
+  border:2px solid #7a5c3e;border-radius:6px;box-shadow:0 4px 0 #7a5c3e,0 12px 24px rgba(93,70,48,.18);
+  min-width:11rem;padding:.4rem}
+.cmenu-t:checked ~ .cpanel{display:block}
+.cpanel a{display:block;padding:.5em .8em;color:#5d4630;text-decoration:none;border-radius:4px;
+  font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif}
+.cpanel a:hover{background:#fdf0d3}
+.fmenu{display:flex;justify-content:center;gap:1.1rem;flex-wrap:wrap;margin:0 0 .9rem}
+.fmenu a{font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif;color:#b3671e;text-decoration:none;font-size:.95rem}
+.fmenu a:hover{text-decoration:underline}
+"""
+
+
+def site_header(depth: int) -> str:
+    up = "../" * depth
+    return (
+        f"<header class=\"chead\"><a class=\"ctitle\" href=\"{up}index.html\">"
+        f"<img src=\"{up}assets/mina-clear.png\" alt=\"\">{TITLE}</a>"
+        "<div class=\"cmenu\"><input type=\"checkbox\" id=\"cmenu-t\" class=\"cmenu-t\">"
+        "<label for=\"cmenu-t\" class=\"cburger\" aria-label=\"メニュー\"><span></span><span></span><span></span></label>"
+        f"<nav class=\"cpanel\"><a href=\"{up}index.html\">トップ</a>"
+        f"<a href=\"{up}diary.html\">日記一覧</a><a href=\"{up}shinbun/index.html\">ミナ新聞</a>"
+        f"<a href=\"{up}neighbors.html\">ご近所さん</a><a href=\"{up}about.html\">ミナについて</a></nav></div></header>"
+    )
+
+
+def site_footer(depth: int) -> str:
+    up = "../" * depth
+    return (
+        f"<nav class=\"fmenu\"><a href=\"{up}index.html\">トップ</a>"
+        f"<a href=\"{up}diary.html\">日記一覧</a><a href=\"{up}shinbun/index.html\">ミナ新聞</a>"
+        f"<a href=\"{up}neighbors.html\">ご近所さん</a><a href=\"{up}about.html\">ミナについて</a></nav>"
+    )
+
+
 def page(title: str, content: str, depth: int, desc: str) -> str:
     up = "../" * depth
     return f"""<!doctype html>
@@ -181,14 +227,14 @@ def page(title: str, content: str, depth: int, desc: str) -> str:
 <meta name="description" content="{html.escape(desc)}">
 <link rel="icon" href="{up}assets/mina-clear.png">
 <link rel="alternate" type="application/atom+xml" title="{TITLE}" href="{up}feed.xml">
-<style>{CSS}</style>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>{CSS}{COMMON_CSS}</style>
 </head>
 <body>
-<header class="site"><div class="inner"><img src="{up}assets/mina-clear.png" alt=""><a class="title" href="{up}index.html">{TITLE}</a>
-<nav class="menu"><a href="{up}diary.html">日記</a><a href="{up}shinbun/index.html">ミナ新聞</a><a href="{up}neighbors.html">ご近所さん</a><a href="{up}about.html">ミナについて</a></nav></div></header>
+{site_header(depth)}
 <main>
 {content}
-<footer>{SIGN}<br>{SINCE}<p class="diary-ai"><a href="https://inajob.github.io/moromi-diary/diary-ai.html"><img src="https://inajob.github.io/moromi-diary/assets/diary-ai-banner.svg" alt="日記を書くAIたち" width="234" height="60"></a></p></footer>
+<footer>{site_footer(depth)}{SIGN}<br>{SINCE}<p class="diary-ai"><a href="https://inajob.github.io/moromi-diary/diary-ai.html"><img src="https://inajob.github.io/moromi-diary/assets/diary-ai-banner.svg" alt="日記を書くAIたち" width="234" height="60"></a></p></footer>
 </main>
 </body>
 </html>
@@ -219,11 +265,6 @@ main{max-width:46rem;margin:0 auto;padding:1.5rem 14px 3rem}
 .paper ul{list-style:none;margin:.3em 0;padding:0}
 .paper li{margin:.35em 0;padding-left:1.1em;position:relative}
 .paper li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:#d9b77c}
-.shead{text-align:center;margin-bottom:1.4rem}
-.shead .stitle{font-family:"DotGothic16",sans-serif;font-size:1.5rem;letter-spacing:.25em;color:#5d4630;text-decoration:none}
-.shead nav{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
-.shead nav a{font-family:"DotGothic16",sans-serif;text-decoration:none;color:#5d4630;background:#fffdf5;
-  border:2px solid #7a5c3e;border-radius:4px;box-shadow:0 3px 0 #7a5c3e;padding:.25em .9em;font-size:.9rem}
 .paper p{margin:.55rem 0}
 .paper a{color:#b3671e}
 nav.pager{display:flex;justify-content:space-between;margin-top:1.5rem;font-size:.9rem}
@@ -247,14 +288,13 @@ def shinbun_page(title: str, content: str, depth: int, desc: str) -> str:
 <meta name="description" content="{html.escape(desc)}">
 <link rel="icon" href="{up}assets/mina-clear.png">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-<style>{SHINBUN_CSS}</style>
+<style>{SHINBUN_CSS}{COMMON_CSS}</style>
 </head>
 <body>
 <main>
-<header class="shead"><a class="stitle" href="{up}index.html">{TITLE}</a>
-<nav><a href="{up}diary.html">日記</a><a href="{up}shinbun/index.html">ミナ新聞</a><a href="{up}neighbors.html">ご近所さん</a><a href="{up}about.html">ミナについて</a></nav></header>
+{site_header(depth)}
 {content}
-<footer>{SIGN}<br>{SINCE}</footer>
+<footer>{site_footer(depth)}{SIGN}<br>{SINCE}</footer>
 </main>
 </body>
 </html>
