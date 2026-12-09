@@ -288,10 +288,20 @@ main{max-width:46rem;margin:0 auto;padding:1.5rem 14px 3rem}
 .paper a{color:#b3671e}
 nav.pager{display:flex;justify-content:space-between;margin-top:1.5rem;font-size:.9rem}
 nav.pager a{color:#b3671e}
-ul.papers{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.8rem}
-ul.papers a{display:block;padding:.9rem 1.2rem;background:#fffdf5;border:2px solid #d9b77c;border-radius:4px;
-  box-shadow:0 3px 0 #d9b77c;text-decoration:none;color:#5d4630;font-weight:700}
-ul.papers time{color:#a07c50;font-size:.85rem;margin-right:.8em}
+.list-h{font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif;font-size:2rem;letter-spacing:.25em;
+  color:#5d4630;text-shadow:3px 3px 0 rgba(255,253,245,.75);margin:.2rem 0 1.4rem}
+ul.papers{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1.1rem}
+ul.papers a{display:block;padding:.85rem 1.2rem 1rem;background:#fffdf5;border:1px solid #d9c9a8;border-radius:2px;
+  box-shadow:2px 2px 0 #efe3c8,4px 4px 0 #e7d9ba,0 10px 18px rgba(90,120,70,.18);
+  text-decoration:none;color:#5d4630;transition:transform .15s ease}
+ul.papers li:nth-child(odd) a{transform:rotate(-.5deg)}
+ul.papers li:nth-child(even) a{transform:rotate(.45deg)}
+ul.papers a:hover{transform:rotate(0)}
+ul.papers .phead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  border-bottom:3px double #b3671e;padding-bottom:.35rem;margin-bottom:.55rem}
+ul.papers .pname{font-family:"DotGothic16",sans-serif;font-size:1rem;letter-spacing:.3em;color:#5d4630}
+ul.papers time{font-family:"DotGothic16",sans-serif;color:#a07c50;font-size:.85rem;white-space:nowrap}
+ul.papers .phl{display:block;font-weight:700;line-height:1.55}
 footer{margin-top:2.5rem;color:#a07c50;font-size:.85rem;text-align:center;line-height:1.7}
 """
 
@@ -494,15 +504,17 @@ def main() -> None:
                 shinbun_page(f"{e['headline']} {e['date']} — {TITLE}", content, 1, e["headline"])
             )
         plist = "\n".join(
-            f"<li><a href=\"{e['date']}.html\"><time datetime=\"{e['date']}\">{e['date']}</time>{html.escape(e['headline'])}</a></li>"
+            f"<li><a href=\"{e['date']}.html\"><span class=\"phead\"><span class=\"pname\">ミナ新聞</span>"
+            f"<time datetime=\"{e['date']}\">{e['date']}</time></span>"
+            f"<span class=\"phl\">{html.escape(e['headline'])}</span></a></li>"
             for e in reversed(papers)
         )
         (DIST / "shinbun" / "list.html").write_text(
             shinbun_page(
-                f"ミナ新聞 — {TITLE}",
-                f"<div class=\"paper\"><h1>ミナ新聞</h1><ul class=\"papers\">\n{plist}\n</ul></div>",
+                f"新聞一覧 — {TITLE}",
+                f"<h1 class=\"list-h\">新聞一覧</h1><ul class=\"papers\">\n{plist}\n</ul>",
                 1,
-                "ミナ新聞",
+                "新聞一覧",
             )
         )
         (DIST / "shinbun" / "index.html").write_text(redirect_stub("list.html"))
