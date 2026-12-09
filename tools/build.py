@@ -311,10 +311,6 @@ body{margin:0;color:#4a3826;font-family:"Hiragino Maru Gothic ProN","Hiragino Sa
 .hmast h1{font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif;font-size:2.6rem;letter-spacing:.3em;
   margin:.15em 0 .1em;color:#5d4630;text-shadow:3px 3px 0 #ecd9ae}
 .hmast .hsub{margin:0;color:#a07c50;font-size:.92rem;letter-spacing:.08em}
-.hnav{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-top:1.1rem}
-.hnav a{font-family:"DotGothic16",sans-serif;text-decoration:none;color:#5d4630;background:#fffdf5;
-  border:2px solid #7a5c3e;border-radius:4px;box-shadow:0 3px 0 #7a5c3e;padding:.3em 1em;font-size:.95rem}
-.hnav a:hover{transform:translateY(1px);box-shadow:0 2px 0 #7a5c3e}
 .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
 @media (max-width:640px){.hgrid{grid-template-columns:1fr}}
 .hcard{background:#fffdf5;border:3px solid #7a5c3e;border-radius:6px;box-shadow:0 4px 0 #7a5c3e,0 12px 26px rgba(122,92,62,.14);
@@ -354,12 +350,13 @@ def home_page(content: str) -> str:
 <meta name="description" content="{html.escape(SIGN)}">
 <link rel="icon" href="assets/mina-clear.png">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-<style>{HOME_CSS}</style>
+<style>{HOME_CSS}{COMMON_CSS}</style>
 </head>
 <body>
+{site_header(0)}
 <div class="hwrap">
 {content}
-<footer class="hfoot">{SIGN}<br>{SINCE}</footer>
+<footer class="hfoot">{site_footer(0)}{SIGN}<br>{SINCE}</footer>
 </div>
 </body>
 </html>
@@ -449,9 +446,7 @@ def main() -> None:
     )
     home = (
         "<header class=\"hmast\"><img src=\"assets/mina-clear.png\" alt=\"\">"
-        f"<h1>{TITLE}</h1><p class=\"hsub\">モグラの庭師ミナの、毎日の記録と朝の新聞</p>"
-        "<nav class=\"hnav\"><a href=\"diary.html\">日記</a><a href=\"shinbun/index.html\">ミナ新聞</a>"
-        "<a href=\"neighbors.html\">ご近所さん</a><a href=\"about.html\">ミナについて</a></nav></header>\n"
+        f"<h1>{TITLE}</h1><p class=\"hsub\">モグラの庭師ミナの、毎日の記録と朝の新聞</p></header>\n"
         "<div class=\"hgrid\">"
     )
     if papers:
