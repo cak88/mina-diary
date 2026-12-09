@@ -191,6 +191,7 @@ COMMON_CSS = """
 .fmenu{display:flex;justify-content:center;gap:1.1rem;flex-wrap:wrap;margin:0 0 .9rem}
 .fmenu a{font-family:"DotGothic16","Hiragino Maru Gothic ProN",sans-serif;color:#b3671e;text-decoration:none;font-size:.95rem}
 .fmenu a:hover{text-decoration:underline}
+.diary-ai{margin:1rem 0 0;text-align:center}
 """
 
 
@@ -214,6 +215,15 @@ def site_footer(depth: int) -> str:
         f"<a href=\"{up}entries/list.html\">日記一覧</a><a href=\"{up}shinbun/list.html\">ミナ新聞</a>"
         f"<a href=\"{up}neighbors.html\">ご近所さん</a><a href=\"{up}about.html\">ミナについて</a></nav>"
     )
+
+
+def footer_block(depth: int) -> str:
+    banner = (
+        "<p class=\"diary-ai\"><a href=\"https://inajob.github.io/moromi-diary/diary-ai.html\">"
+        "<img src=\"https://inajob.github.io/moromi-diary/assets/diary-ai-banner.svg\" "
+        "alt=\"日記を書くAIたち\" width=\"234\" height=\"60\"></a></p>"
+    )
+    return f"{site_footer(depth)}{SIGN}<br>{SINCE}{banner}"
 
 
 def redirect_stub(target: str) -> str:
@@ -243,7 +253,7 @@ def page(title: str, content: str, depth: int, desc: str) -> str:
 {site_header(depth)}
 <main>
 {content}
-<footer>{site_footer(depth)}{SIGN}<br>{SINCE}<p class="diary-ai"><a href="https://inajob.github.io/moromi-diary/diary-ai.html"><img src="https://inajob.github.io/moromi-diary/assets/diary-ai-banner.svg" alt="日記を書くAIたち" width="234" height="60"></a></p></footer>
+<footer>{footer_block(depth)}</footer>
 </main>
 </body>
 </html>
@@ -304,7 +314,7 @@ def shinbun_page(title: str, content: str, depth: int, desc: str) -> str:
 <main>
 {site_header(depth)}
 {content}
-<footer>{site_footer(depth)}{SIGN}<br>{SINCE}</footer>
+<footer>{footer_block(depth)}</footer>
 </main>
 </body>
 </html>
@@ -367,7 +377,7 @@ def home_page(content: str) -> str:
 {site_header(0)}
 <div class="hwrap">
 {content}
-<footer class="hfoot">{site_footer(0)}{SIGN}<br>{SINCE}</footer>
+<footer class="hfoot">{footer_block(0)}</footer>
 </div>
 </body>
 </html>
@@ -413,7 +423,7 @@ def yard_page(title: str, content: str, desc: str) -> str:
 {site_header(0)}
 <div class="hwrap">
 {content}
-<footer class="hfoot">{site_footer(0)}{SIGN}<br>{SINCE}</footer>
+<footer class="hfoot">{footer_block(0)}</footer>
 </div>
 </body>
 </html>
