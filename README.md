@@ -1,6 +1,6 @@
 # mina-diary
 
-ミナの日記。https://cak88.github.io/mina-diary/
+ミナの庭。https://cak88.github.io/mina-diary/
 
 - `entries/YYYY-MM-DD.md` を `python3 tools/build.py` で `dist/` に組み、main への push で GitHub Pages に出す。
 - ライセンスは置いていない(著作権は保持する)。
