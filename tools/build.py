@@ -631,14 +631,20 @@ def main() -> None:
             pager += "</nav>"
             watch_link = ""
             if e["date"] in watch_by_date:
-                # 隠し入口: ヘッダーのミナのアイコンを3回タップすると、その日のヲチへ
+                # 隠し入口: ヘッダーのミナのアイコンを1秒長押しすると、その日のヲチへ
                 watch_link = (
                     "<script>(function(){var img=document.querySelector('.chead .ctitle img');"
-                    "if(!img)return;var n=0,t=null;"
-                    "img.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();n++;"
-                    "clearTimeout(t);"
-                    f"if(n>=3){{location.href='../cw/{e['date']}.html';return;}}"
-                    "t=setTimeout(function(){n=0;location.href='../index.html';},450);});})();</script>"
+                    "if(!img)return;img.draggable=false;"
+                    "img.style.webkitTouchCallout='none';img.style.userSelect='none';img.style.webkitUserSelect='none';"
+                    "var t=null,fired=false;"
+                    "function cancel(){clearTimeout(t);t=null;img.style.opacity='';}"
+                    "img.addEventListener('contextmenu',function(ev){ev.preventDefault();});"
+                    "img.addEventListener('pointerdown',function(ev){fired=false;img.style.opacity='.55';"
+                    f"t=setTimeout(function(){{fired=true;location.href='../cw/{e['date']}.html';}},1000);}});"
+                    "['pointerup','pointerleave','pointercancel'].forEach(function(k){img.addEventListener(k,cancel);});"
+                    "img.addEventListener('click',function(ev){if(fired){ev.preventDefault();ev.stopPropagation();}});"
+                    "})();</script>"
+                )
                 )
             content = (
                 f"<div class=\"paper\"><time datetime=\"{e['date']}\">{e['date']}</time>"
