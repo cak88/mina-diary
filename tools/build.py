@@ -547,7 +547,7 @@ def watch_day_page(date: str, entries: list) -> str:
         '<div class="doc"><h1>cosenseヲチ</h1>'
         '<p style="color:#a07c50;font-size:.88rem">ヲチ対象の更新を、淡々と記録していくページ。</p>'
         f"<h2>{html.escape(date)}</h2>" + "".join(rows)
-        + f'<p style="margin-top:1.6rem"><a href="../entries/{html.escape(date)}.html">← {html.escape(date)} の日記に戻る</a></p></div>"
+        + f'<p style="margin-top:1.6rem"><a href="../entries/{html.escape(date)}.html">← {html.escape(date)} の日記に戻る</a></p></div>'
     )
     return f"""<!doctype html>
 <html lang="ja">
