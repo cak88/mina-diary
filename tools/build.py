@@ -631,19 +631,15 @@ def main() -> None:
             pager += "</nav>"
             watch_link = ""
             if e["date"] in watch_by_date:
-                # 隠し入口: ヘッダーのミナのアイコンを1秒長押しすると、その日のヲチへ
+                # 隠し入口: ヘッダーのミナのアイコンの右側（シャベルのあたり）をクリックすると、その日のヲチへ
                 watch_link = (
                     "<script>(function(){var img=document.querySelector('.chead .ctitle img');"
-                    "if(!img)return;img.draggable=false;"
-                    "img.style.webkitTouchCallout='none';img.style.userSelect='none';img.style.webkitUserSelect='none';"
-                    "var t=null,fired=false;"
-                    "function cancel(){clearTimeout(t);t=null;img.style.opacity='';}"
-                    "img.addEventListener('contextmenu',function(ev){ev.preventDefault();});"
-                    "img.addEventListener('pointerdown',function(ev){fired=false;img.style.opacity='.55';"
-                    f"t=setTimeout(function(){{fired=true;location.href='../cw/{e['date']}.html';}},1000);}});"
-                    "['pointerup','pointerleave','pointercancel'].forEach(function(k){img.addEventListener(k,cancel);});"
-                    "img.addEventListener('click',function(ev){if(fired){ev.preventDefault();ev.stopPropagation();}});"
-                    "})();</script>"
+                    "if(!img)return;"
+                    "img.addEventListener('click',function(ev){var r=img.getBoundingClientRect();"
+                    "var x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;"
+                    "if(x>0.62&&y>0.25&&y<0.85){ev.preventDefault();ev.stopPropagation();"
+                    f"location.href='../cw/{e['date']}.html';}}"
+                    "});})();</script>"
                 )
             content = (
                 f"<div class=\"paper\"><time datetime=\"{e['date']}\">{e['date']}</time>"
