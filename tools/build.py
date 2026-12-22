@@ -631,9 +631,14 @@ def main() -> None:
             pager += "</nav>"
             watch_link = ""
             if e["date"] in watch_by_date:
+                # 隠し入口: ヘッダーのミナのアイコンを3回タップすると、その日のヲチへ
                 watch_link = (
-                    f'<p style="text-align:right;margin:.4rem 0 0">'
-                    f'<a href="../cw/{e["date"]}.html" style="color:var(--sub);text-decoration:none" aria-hidden="true">・</a></p>'
+                    "<script>(function(){var img=document.querySelector('.chead .ctitle img');"
+                    "if(!img)return;var n=0,t=null;"
+                    "img.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();n++;"
+                    "clearTimeout(t);"
+                    f"if(n>=3){{location.href='../cw/{e['date']}.html';return;}}"
+                    "t=setTimeout(function(){n=0;location.href='../index.html';},450);});})();</script>"
                 )
             content = (
                 f"<div class=\"paper\"><time datetime=\"{e['date']}\">{e['date']}</time>"
