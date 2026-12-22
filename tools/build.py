@@ -225,9 +225,7 @@ def footer_block(depth: int) -> str:
         "<img src=\"https://inajob.github.io/moromi-diary/assets/diary-ai-banner.svg\" "
         "alt=\"日記を書くAIたち\" width=\"234\" height=\"60\"></a></p>"
     )
-    up = "../" * depth
-    hidden = f'<a href="{up}mimamori/" style="color:inherit;text-decoration:none" aria-hidden="true">・</a>'
-    return f"{site_footer(depth)}{SIGN}{hidden}<br>{SINCE}{banner}"
+    return f"{site_footer(depth)}{SIGN}<br>{SINCE}{banner}"
 
 
 def redirect_stub(target: str) -> str:
@@ -516,7 +514,7 @@ def campaigns_card() -> str:
 
 def watch_page() -> str:
     """隠しページ: cosenseヲチの記録（data/cosense-watch.json、2026-12-22 caki）。
-    ナビには出さず、フッターの小さな「・」からだけ辿れる。検索避け付き。"""
+    ナビには出さず、日記ページの小さな「・」からその日の分へ辿れる。検索避け付き。"""
     path = ROOT / "data" / "cosense-watch.json"
     entries = []
     if path.exists():
@@ -530,7 +528,7 @@ def watch_page() -> str:
     for e in entries:
         if e.get("date") != cur:
             cur = e.get("date")
-            rows.append(f"<h2>{html.escape(str(cur))}</h2>")
+            rows.append(f'<h2 id="{html.escape(str(cur))}">{html.escape(str(cur))}</h2>')
         title = html.escape(str(e.get("title", "")))
         url = str(e.get("url", ""))
         if url.startswith("https://"):
@@ -581,9 +579,13 @@ def main() -> None:
         pager += "<a href=\"list.html\">日記一覧</a>"
         pager += f"<a href=\"{nxt['date']}.html\">{nxt['date']} →</a>" if nxt else "<span></span>"
         pager += "</nav>"
+        watch_link = (
+            f'<p style="text-align:right;margin:.4rem 0 0">'
+            f'<a href="../cw/#{e["date"]}" style="color:var(--sub);text-decoration:none" aria-hidden="true">・</a></p>'
+        )
         content = (
             f"<article><time datetime=\"{e['date']}\">{e['date']}</time>"
-            f"<h1>{html.escape(e['headline'])}</h1>\n{e['body']}</article>\n{pager}"
+            f"<h1>{html.escape(e['headline'])}</h1>\n{e['body']}</article>\n{pager}{watch_link}"
         )
         (DIST / "entries" / f"{e['date']}.html").write_text(
             page(f"{e['headline']} — {TITLE}", content, 1, e["headline"])
@@ -675,8 +677,8 @@ def main() -> None:
         "<p class=\"hmore\"><a href=\"neighbors.html\">ご近所さんの一覧 →</a></p></section></div>"
     )
     (DIST / "index.html").write_text(home_page(home))
-    (DIST / "mimamori").mkdir(exist_ok=True)
-    (DIST / "mimamori" / "index.html").write_text(watch_page())
+    (DIST / "cw").mkdir(exist_ok=True)
+    (DIST / "cw" / "index.html").write_text(watch_page())
 
     now = datetime.now(JST).isoformat(timespec="seconds")
     feed = [
