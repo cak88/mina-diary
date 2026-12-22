@@ -384,6 +384,8 @@ ul.camps li:last-child{border-bottom:none}
 .camp-title a:hover{text-decoration:underline}
 .camp-detail{font-size:.85rem;color:#6d5a43}
 .camp-deadline{font-size:.8rem;color:#a07c50;white-space:nowrap}
+ul.cw-topics{margin:.2rem 0 1.1rem;padding-left:1.3rem;line-height:1.75}
+ul.cw-topics li{margin:.25rem 0}
 .camp-left{font-family:"DotGothic16",sans-serif;font-size:.85rem;color:#b3671e;margin-left:auto;white-space:nowrap}
 .hfoot{margin-top:2.2rem;text-align:center;color:#a07c50;font-size:.85rem;line-height:1.7}
 """
@@ -534,10 +536,12 @@ def watch_day_page(date: str, entries: list) -> str:
         url = str(e.get("url", ""))
         if url.startswith("https://"):
             title = f'<a href="{html.escape(url)}">{title}</a>'
+        topics = e.get("topics") or ([e["summary"]] if e.get("summary") else [])
+        items = "".join(f"<li>{html.escape(str(t))}</li>" for t in topics)
         rows.append(
             f'<p><span class="camp-svc">{html.escape(str(e.get("project", "")))}</span> '
-            f"<strong>{title}</strong>（{html.escape(str(e.get('kind', '')))}）<br>"
-            f"{html.escape(str(e.get('summary', '')))}</p>"
+            f"<strong>{title}</strong>（{html.escape(str(e.get('kind', '')))}）</p>"
+            f'<ul class="cw-topics">{items}</ul>'
         )
     content = (
         '<div class="doc"><h1>cosenseヲチ</h1>'
