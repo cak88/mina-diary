@@ -515,7 +515,7 @@ def campaigns_card() -> str:
 
 
 def watch_page() -> str:
-    """隠しページ: Cosense見守りの記録（data/cosense-watch.json、2026-12-22 caki）。
+    """隠しページ: cosenseヲチの記録（data/cosense-watch.json、2026-12-22 caki）。
     ナビには出さず、フッターの小さな「・」からだけ辿れる。検索避け付き。"""
     path = ROOT / "data" / "cosense-watch.json"
     entries = []
@@ -540,7 +540,8 @@ def watch_page() -> str:
             f"<strong>{title}</strong>（{html.escape(str(e.get('kind', '')))}）<br>"
             f"{html.escape(str(e.get('summary', '')))}</p>"
         )
-    content = '<div class="doc"><h1>見守り</h1>' + "".join(rows) + "</div>"
+    content = ('<div class="doc"><h1>cosenseヲチ</h1>'
+        '<p style="color:#a07c50;font-size:.88rem">ヲチ対象の更新を、淡々と記録していくページ。</p>') + "".join(rows) + "</div>"
     return f"""<!doctype html>
 <html lang="ja">
 <head>
@@ -548,7 +549,7 @@ def watch_page() -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
-<title>見守り — {TITLE}</title>
+<title>cosenseヲチ — {TITLE}</title>
 <link rel="icon" href="../assets/mina-clear.png">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>{HOME_CSS}{DOC_CSS}{COMMON_CSS}</style>
