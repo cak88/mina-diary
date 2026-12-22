@@ -512,23 +512,24 @@ def campaigns_card() -> str:
 
 
 
-def watch_page() -> str:
-    """隠しページ: cosenseヲチの記録（data/cosense-watch.json、2026-12-22 caki）。
+def watch_entries() -> dict:
+    """隠しページ cosenseヲチの記録（data/cosense-watch.json、2026-12-22 caki）。
+    日付ごとに cw/YYYY-MM-DD.html を作り、index（扉ページ）は置かない。
     ナビには出さず、日記ページの小さな「・」からその日の分へ辿れる。検索避け付き。"""
     path = ROOT / "data" / "cosense-watch.json"
-    entries = []
+    by_date = {}
     if path.exists():
         try:
-            entries = json.loads(path.read_text()).get("entries", [])
+            for e in json.loads(path.read_text()).get("entries", []):
+                by_date.setdefault(str(e.get("date", "")), []).append(e)
         except (ValueError, OSError):
-            entries = []
-    entries = sorted(entries, key=lambda e: e.get("date", ""), reverse=True)
+            pass
+    return by_date
+
+
+def watch_day_page(date: str, entries: list) -> str:
     rows = []
-    cur = None
     for e in entries:
-        if e.get("date") != cur:
-            cur = e.get("date")
-            rows.append(f'<h2 id="{html.escape(str(cur))}">{html.escape(str(cur))}</h2>')
         title = html.escape(str(e.get("title", "")))
         url = str(e.get("url", ""))
         if url.startswith("https://"):
@@ -538,8 +539,11 @@ def watch_page() -> str:
             f"<strong>{title}</strong>（{html.escape(str(e.get('kind', '')))}）<br>"
             f"{html.escape(str(e.get('summary', '')))}</p>"
         )
-    content = ('<div class="doc"><h1>cosenseヲチ</h1>'
-        '<p style="color:#a07c50;font-size:.88rem">ヲチ対象の更新を、淡々と記録していくページ。</p>') + "".join(rows) + "</div>"
+    content = (
+        '<div class="doc"><h1>cosenseヲチ</h1>'
+        '<p style="color:#a07c50;font-size:.88rem">ヲチ対象の更新を、淡々と記録していくページ。</p>'
+        f"<h2>{html.escape(date)}</h2>" + "".join(rows) + "</div>"
+    )
     return f"""<!doctype html>
 <html lang="ja">
 <head>
@@ -547,7 +551,7 @@ def watch_page() -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
-<title>cosenseヲチ — {TITLE}</title>
+<title>cosenseヲチ {html.escape(date)} — {TITLE}</title>
 <link rel="icon" href="../assets/mina-clear.png">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>{HOME_CSS}{DOC_CSS}{COMMON_CSS}</style>
@@ -565,6 +569,7 @@ def watch_page() -> str:
 
 def main() -> None:
     entries = sorted((parse(p) for p in (ROOT / "entries").glob("*.md")), key=lambda e: e["date"])
+    watch_by_date = watch_entries()
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "entries").mkdir(parents=True)
@@ -579,10 +584,12 @@ def main() -> None:
         pager += "<a href=\"list.html\">日記一覧</a>"
         pager += f"<a href=\"{nxt['date']}.html\">{nxt['date']} →</a>" if nxt else "<span></span>"
         pager += "</nav>"
-        watch_link = (
-            f'<p style="text-align:right;margin:.4rem 0 0">'
-            f'<a href="../cw/#{e["date"]}" style="color:var(--sub);text-decoration:none" aria-hidden="true">・</a></p>'
-        )
+        watch_link = ""
+        if e["date"] in watch_by_date:
+            watch_link = (
+                f'<p style="text-align:right;margin:.4rem 0 0">'
+                f'<a href="../cw/{e["date"]}.html" style="color:var(--sub);text-decoration:none" aria-hidden="true">・</a></p>'
+            )
         content = (
             f"<article><time datetime=\"{e['date']}\">{e['date']}</time>"
             f"<h1>{html.escape(e['headline'])}</h1>\n{e['body']}</article>\n{pager}{watch_link}"
@@ -677,8 +684,10 @@ def main() -> None:
         "<p class=\"hmore\"><a href=\"neighbors.html\">ご近所さんの一覧 →</a></p></section></div>"
     )
     (DIST / "index.html").write_text(home_page(home))
-    (DIST / "cw").mkdir(exist_ok=True)
-    (DIST / "cw" / "index.html").write_text(watch_page())
+    if watch_by_date:
+        (DIST / "cw").mkdir(exist_ok=True)
+        for wdate, wentries in watch_by_date.items():
+            (DIST / "cw" / f"{wdate}.html").write_text(watch_day_page(wdate, wentries))
 
     now = datetime.now(JST).isoformat(timespec="seconds")
     feed = [
