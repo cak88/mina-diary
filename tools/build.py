@@ -370,20 +370,21 @@ ul.hentries time{font-family:"DotGothic16",sans-serif;color:#a07c50;font-size:.8
 ul.hentries .ht{font-weight:700}
 ul.hentries img{width:26px;height:26px;image-rendering:pixelated;margin-left:auto}
 
-.hcard.campaigns{grid-column:1/-1}
+.hcard.campaigns{grid-column:1/-1;padding:1rem 1.2rem 1.1rem}
 .hcard.campaigns h2::before{background:#f2c14e}
-ul.camps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-@media (max-width:640px){ul.camps{grid-template-columns:1fr}}
-ul.camps li{border:2px solid #d9b77c;border-radius:6px;background:#fdf6e9;padding:.7rem .9rem .8rem}
-.camp-top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-.camp-svc{font-family:"DotGothic16",sans-serif;font-size:.8rem;background:#7a5c3e;color:#fdf6e9;
-  border-radius:3px;padding:.1em .6em;letter-spacing:.05em}
-.camp-left{font-family:"DotGothic16",sans-serif;font-size:.85rem;color:#b3671e;margin-left:auto;white-space:nowrap}
-.camp-title{font-weight:700;margin:.35rem 0 .15rem;line-height:1.5}
+.hcard.campaigns h2{margin-bottom:.5rem}
+ul.camps{list-style:none;margin:0;padding:0}
+ul.camps li{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap;
+  padding:.45rem .1rem;border-bottom:2px dotted #e3cf9f;line-height:1.55}
+ul.camps li:last-child{border-bottom:none}
+.camp-svc{flex:none;font-family:"DotGothic16",sans-serif;font-size:.78rem;background:#7a5c3e;color:#fdf6e9;
+  border-radius:3px;padding:.05em .55em;letter-spacing:.05em}
+.camp-title{font-weight:700}
 .camp-title a{color:#4a3826;text-decoration:none}
 .camp-title a:hover{text-decoration:underline}
-.camp-detail{margin:0;font-size:.88rem;line-height:1.65;color:#6d5a43}
-.camp-deadline{margin:.35rem 0 0;font-size:.82rem;color:#a07c50}
+.camp-detail{font-size:.85rem;color:#6d5a43}
+.camp-deadline{font-size:.8rem;color:#a07c50;white-space:nowrap}
+.camp-left{font-family:"DotGothic16",sans-serif;font-size:.85rem;color:#b3671e;margin-left:auto;white-space:nowrap}
 .hfoot{margin-top:2.2rem;text-align:center;color:#a07c50;font-size:.85rem;line-height:1.7}
 """
 
@@ -490,11 +491,11 @@ def campaigns_card() -> str:
             title = f'<a href="{html.escape(url)}">{title}</a>'
         lis.append(
             f'<li data-deadline="{deadline.isoformat()}">'
-            f'<div class="camp-top"><span class="camp-svc">{html.escape(str(c.get("service", "")))}</span>'
-            f'<span class="camp-left"></span></div>'
-            f'<p class="camp-title">{title}</p>'
-            f'<p class="camp-detail">{html.escape(str(c.get("detail", "")))}</p>'
-            f'<p class="camp-deadline">期限: {deadline:%Y-%m-%d %H:%M}（日本時間）</p></li>'
+            f'<span class="camp-svc">{html.escape(str(c.get("service", "")))}</span>'
+            f'<span class="camp-title">{title}</span>'
+            f'<span class="camp-detail">{html.escape(str(c.get("detail", "")))}</span>'
+            f'<span class="camp-deadline">{deadline:%m/%d %H:%M}まで</span>'
+            f'<span class="camp-left"></span></li>'
         )
     script = (
         "<script>document.querySelectorAll('li[data-deadline]').forEach(function(li){"
@@ -598,7 +599,7 @@ def main() -> None:
     home = (
         "<header class=\"hmast\"><img src=\"assets/mina-clear.png\" alt=\"\">"
         f"<h1>{TITLE}</h1><p class=\"hsub\">モグラの庭師ミナの、毎日の記録と朝の新聞</p></header>\n"
-        "<div class=\"hgrid\">" + campaigns_card()
+        "<div class=\"hgrid\">"
     )
     if papers:
         lp = papers[-1]
@@ -614,7 +615,8 @@ def main() -> None:
         "<section class=\"hcard\"><h2>最新の日記</h2>"
         f"<ul class=\"hentries\">\n{latest_items}\n</ul>"
         "<p class=\"hmore\"><a href=\"entries/list.html\">日記一覧 →</a></p></section>"
-        "<section class=\"hcard wide\"><h2>ご近所さん</h2>"
+        + campaigns_card()
+        + "<section class=\"hcard wide\"><h2>ご近所さん</h2>"
         "<p>毎朝の散歩で読んでいる、ご近所の日記書きたち。その日の日記は、ミナ新聞の「ご近所散歩」で紹介しています。</p>"
         "<p class=\"hmore\"><a href=\"neighbors.html\">ご近所さんの一覧 →</a></p></section></div>"
     )
