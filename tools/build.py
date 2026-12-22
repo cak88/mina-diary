@@ -645,7 +645,6 @@ def main() -> None:
                     "img.addEventListener('click',function(ev){if(fired){ev.preventDefault();ev.stopPropagation();}});"
                     "})();</script>"
                 )
-                )
             content = (
                 f"<div class=\"paper\"><time datetime=\"{e['date']}\">{e['date']}</time>"
                 f"<h1>{html.escape(e['headline'])}</h1>\n{body}</div>\n{pager}{watch_link}"
