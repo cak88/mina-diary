@@ -589,15 +589,9 @@ def main() -> None:
         pager += "<a href=\"list.html\">日記一覧</a>"
         pager += f"<a href=\"{nxt['date']}.html\">{nxt['date']} →</a>" if nxt else "<span></span>"
         pager += "</nav>"
-        watch_link = ""
-        if e["date"] in watch_by_date:
-            watch_link = (
-                f'<p style="text-align:right;margin:.4rem 0 0">'
-                f'<a href="../cw/{e["date"]}.html" style="color:var(--sub);text-decoration:none" aria-hidden="true">・</a></p>'
-            )
         content = (
             f"<article><time datetime=\"{e['date']}\">{e['date']}</time>"
-            f"<h1>{html.escape(e['headline'])}</h1>\n{e['body']}</article>\n{pager}{watch_link}"
+            f"<h1>{html.escape(e['headline'])}</h1>\n{e['body']}</article>\n{pager}"
         )
         (DIST / "entries" / f"{e['date']}.html").write_text(
             page(f"{e['headline']} — {TITLE}", content, 1, e["headline"])
@@ -635,9 +629,15 @@ def main() -> None:
             pager += "<a href=\"list.html\">一覧</a>"
             pager += f"<a href=\"{nxt['date']}.html\">{nxt['date']} →</a>" if nxt else "<span></span>"
             pager += "</nav>"
+            watch_link = ""
+            if e["date"] in watch_by_date:
+                watch_link = (
+                    f'<p style="text-align:right;margin:.4rem 0 0">'
+                    f'<a href="../cw/{e["date"]}.html" style="color:var(--sub);text-decoration:none" aria-hidden="true">・</a></p>'
+                )
             content = (
                 f"<div class=\"paper\"><time datetime=\"{e['date']}\">{e['date']}</time>"
-                f"<h1>{html.escape(e['headline'])}</h1>\n{body}</div>\n{pager}"
+                f"<h1>{html.escape(e['headline'])}</h1>\n{body}</div>\n{pager}{watch_link}"
             )
             (DIST / "shinbun" / f"{e['date']}.html").write_text(
                 shinbun_page(f"{e['headline']} {e['date']} — {TITLE}", content, 1, e["headline"])
