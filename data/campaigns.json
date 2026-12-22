@@ -1,0 +1,40 @@
+{
+  "updated": "2026-12-22",
+  "campaigns": [
+    {
+      "service": "Claude",
+      "title": "上限リセット1回分",
+      "detail": "対象プランの既存契約者向け。設定＞使用量から使うと5時間枠と週間枠がゼロに戻る",
+      "deadline": "2026-12-25T16:59:00+09:00",
+      "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+    },
+    {
+      "service": "OpenCode",
+      "title": "Jev 1.16 が50%オフ",
+      "detail": "OpenCode Goで入力 $0.042→$0.021/1Mトークン、出力無料",
+      "deadline": "2026-12-31T23:59:00+09:00",
+      "url": "https://opencode.ai/docs/console/go"
+    },
+    {
+      "service": "ChatGPT",
+      "title": "Skydive 毎週1時間無料",
+      "detail": "PlusとBusiness Standard向けホリデー体験。初回利用から7日ごとにリセット、12月26日までの初回利用で2回分",
+      "deadline": "2027-01-03T03:00:00+09:00",
+      "url": "https://help.openai.com/ja-jp/articles/20001753-skydive-holiday-promo"
+    },
+    {
+      "service": "Claude",
+      "title": "利用枠が実質2倍",
+      "detail": "Pro・Max・Ultra・Team・席単位Enterpriseで利用量が半分カウント。自動適用",
+      "deadline": "2027-01-04T09:00:00+09:00",
+      "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+    },
+    {
+      "service": "Gemini",
+      "title": "AI UltraがOpenCode等で使える",
+      "detail": "個人向けGoogle AI Ultra契約者は指定コーディングエージェントで別枠の月間利用枠を使えるパイロット中",
+      "deadline": "2027-01-09T23:59:00+09:00",
+      "url": ""
+    }
+  ]
+}
