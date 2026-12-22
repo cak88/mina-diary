@@ -8,6 +8,7 @@ entries の形:
 
 import datetime as dt
 import html
+import json
 import re
 import shutil
 from datetime import datetime, timedelta, timezone
@@ -368,6 +369,21 @@ ul.hentries a{display:flex;align-items:center;gap:.7rem;text-decoration:none;col
 ul.hentries time{font-family:"DotGothic16",sans-serif;color:#a07c50;font-size:.85rem;white-space:nowrap}
 ul.hentries .ht{font-weight:700}
 ul.hentries img{width:26px;height:26px;image-rendering:pixelated;margin-left:auto}
+
+.hcard.campaigns{grid-column:1/-1}
+.hcard.campaigns h2::before{background:#f2c14e}
+ul.camps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media (max-width:640px){ul.camps{grid-template-columns:1fr}}
+ul.camps li{border:2px solid #d9b77c;border-radius:6px;background:#fdf6e9;padding:.7rem .9rem .8rem}
+.camp-top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.camp-svc{font-family:"DotGothic16",sans-serif;font-size:.8rem;background:#7a5c3e;color:#fdf6e9;
+  border-radius:3px;padding:.1em .6em;letter-spacing:.05em}
+.camp-left{font-family:"DotGothic16",sans-serif;font-size:.85rem;color:#b3671e;margin-left:auto;white-space:nowrap}
+.camp-title{font-weight:700;margin:.35rem 0 .15rem;line-height:1.5}
+.camp-title a{color:#4a3826;text-decoration:none}
+.camp-title a:hover{text-decoration:underline}
+.camp-detail{margin:0;font-size:.88rem;line-height:1.65;color:#6d5a43}
+.camp-deadline{margin:.35rem 0 0;font-size:.82rem;color:#a07c50}
 .hfoot{margin-top:2.2rem;text-align:center;color:#a07c50;font-size:.85rem;line-height:1.7}
 """
 
@@ -440,6 +456,58 @@ def yard_page(title: str, content: str, desc: str) -> str:
 </body>
 </html>
 """
+
+
+
+def campaigns_card() -> str:
+    """トップのダッシュボード: いま実施中のサブスク特典（data/campaigns.json、2026-12-22 caki）。
+    期限切れは組み立て時に落とし、残り日数は表示時にJSで数え直す。"""
+    path = ROOT / "data" / "campaigns.json"
+    if not path.exists():
+        return ""
+    try:
+        data = json.loads(path.read_text())
+    except (ValueError, OSError):
+        return ""
+    now = datetime.now(JST)
+    items = []
+    for c in data.get("campaigns", []):
+        try:
+            deadline = datetime.fromisoformat(c["deadline"])
+        except (KeyError, ValueError):
+            continue
+        if deadline <= now:
+            continue
+        items.append((deadline, c))
+    if not items:
+        return ""
+    items.sort(key=lambda x: x[0])
+    lis = []
+    for deadline, c in items:
+        title = html.escape(str(c.get("title", "")))
+        url = str(c.get("url", ""))
+        if url.startswith("https://"):
+            title = f'<a href="{html.escape(url)}">{title}</a>'
+        lis.append(
+            f'<li data-deadline="{deadline.isoformat()}">'
+            f'<div class="camp-top"><span class="camp-svc">{html.escape(str(c.get("service", "")))}</span>'
+            f'<span class="camp-left"></span></div>'
+            f'<p class="camp-title">{title}</p>'
+            f'<p class="camp-detail">{html.escape(str(c.get("detail", "")))}</p>'
+            f'<p class="camp-deadline">期限: {deadline:%Y-%m-%d %H:%M}（日本時間）</p></li>'
+        )
+    script = (
+        "<script>document.querySelectorAll('li[data-deadline]').forEach(function(li){"
+        "var d=new Date(li.dataset.deadline),now=new Date(),ms=d-now;"
+        "if(ms<=0){li.remove();return;}"
+        "var days=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000);"
+        "li.querySelector('.camp-left').textContent=days>0?('あと'+days+'日'):(h>0?('あと'+h+'時間'):'まもなく終了');"
+        "});</script>"
+    )
+    return (
+        '<section class="hcard campaigns"><h2>いま実施中のキャンペーン</h2>'
+        f'<ul class="camps">{"".join(lis)}</ul>{script}</section>'
+    )
 
 
 def main() -> None:
@@ -530,7 +598,7 @@ def main() -> None:
     home = (
         "<header class=\"hmast\"><img src=\"assets/mina-clear.png\" alt=\"\">"
         f"<h1>{TITLE}</h1><p class=\"hsub\">モグラの庭師ミナの、毎日の記録と朝の新聞</p></header>\n"
-        "<div class=\"hgrid\">"
+        "<div class=\"hgrid\">" + campaigns_card()
     )
     if papers:
         lp = papers[-1]
