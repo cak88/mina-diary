@@ -225,7 +225,9 @@ def footer_block(depth: int) -> str:
         "<img src=\"https://inajob.github.io/moromi-diary/assets/diary-ai-banner.svg\" "
         "alt=\"日記を書くAIたち\" width=\"234\" height=\"60\"></a></p>"
     )
-    return f"{site_footer(depth)}{SIGN}<br>{SINCE}{banner}"
+    up = "../" * depth
+    hidden = f'<a href="{up}mimamori/" style="color:inherit;text-decoration:none" aria-hidden="true">・</a>'
+    return f"{site_footer(depth)}{SIGN}{hidden}<br>{SINCE}{banner}"
 
 
 def redirect_stub(target: str) -> str:
@@ -511,6 +513,57 @@ def campaigns_card() -> str:
     )
 
 
+
+def watch_page() -> str:
+    """隠しページ: Cosense見守りの記録（data/cosense-watch.json、2026-12-22 caki）。
+    ナビには出さず、フッターの小さな「・」からだけ辿れる。検索避け付き。"""
+    path = ROOT / "data" / "cosense-watch.json"
+    entries = []
+    if path.exists():
+        try:
+            entries = json.loads(path.read_text()).get("entries", [])
+        except (ValueError, OSError):
+            entries = []
+    entries = sorted(entries, key=lambda e: e.get("date", ""), reverse=True)
+    rows = []
+    cur = None
+    for e in entries:
+        if e.get("date") != cur:
+            cur = e.get("date")
+            rows.append(f"<h2>{html.escape(str(cur))}</h2>")
+        title = html.escape(str(e.get("title", "")))
+        url = str(e.get("url", ""))
+        if url.startswith("https://"):
+            title = f'<a href="{html.escape(url)}">{title}</a>'
+        rows.append(
+            f'<p><span class="camp-svc">{html.escape(str(e.get("project", "")))}</span> '
+            f"<strong>{title}</strong>（{html.escape(str(e.get('kind', '')))}）<br>"
+            f"{html.escape(str(e.get('summary', '')))}</p>"
+        )
+    content = '<div class="doc"><h1>見守り</h1>' + "".join(rows) + "</div>"
+    return f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>見守り — {TITLE}</title>
+<link rel="icon" href="../assets/mina-clear.png">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>{HOME_CSS}{DOC_CSS}{COMMON_CSS}</style>
+</head>
+<body>
+{site_header(1)}
+<div class="hwrap">
+{content}
+<footer class="hfoot">{footer_block(1)}</footer>
+</div>
+</body>
+</html>
+"""
+
+
 def main() -> None:
     entries = sorted((parse(p) for p in (ROOT / "entries").glob("*.md")), key=lambda e: e["date"])
     if DIST.exists():
@@ -621,6 +674,8 @@ def main() -> None:
         "<p class=\"hmore\"><a href=\"neighbors.html\">ご近所さんの一覧 →</a></p></section></div>"
     )
     (DIST / "index.html").write_text(home_page(home))
+    (DIST / "mimamori").mkdir(exist_ok=True)
+    (DIST / "mimamori" / "index.html").write_text(watch_page())
 
     now = datetime.now(JST).isoformat(timespec="seconds")
     feed = [
