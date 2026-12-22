@@ -631,13 +631,13 @@ def main() -> None:
             pager += "</nav>"
             watch_link = ""
             if e["date"] in watch_by_date:
-                # 隠し入口: ヘッダーのミナのアイコンの右側（シャベルのあたり）をクリックすると、その日のヲチへ
+                # 隠し入口: アイキャッチでミナが見ている新聞のあたりをクリックすると、その日のヲチへ
                 watch_link = (
-                    "<script>(function(){var img=document.querySelector('.chead .ctitle img');"
+                    "<script>(function(){var img=document.querySelector('img[src*=\"shinbun-masthead\"]');"
                     "if(!img)return;"
                     "img.addEventListener('click',function(ev){var r=img.getBoundingClientRect();"
                     "var x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;"
-                    "if(x>0.62&&y>0.25&&y<0.85){ev.preventDefault();ev.stopPropagation();"
+                    "if(x>0.37&&x<0.64&&y>0.34&&y<0.67){"
                     f"location.href='../cw/{e['date']}.html';}}"
                     "});})();</script>"
                 )
