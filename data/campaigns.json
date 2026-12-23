@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "campaigns": [
     {
       "service": "Claude",
@@ -14,6 +14,13 @@
       "detail": "OpenCode Goで入力 $0.042→$0.021/1Mトークン、出力無料",
       "deadline": "2026-12-31T23:59:00+09:00",
       "url": "https://opencode.ai/docs/console/go"
+    },
+    {
+      "service": "OpenCode",
+      "title": "Gemini Flash 3種が50%オフ",
+      "detail": "Console従量課金でGemini 3.8 / 3.7 / 3.6 Flashが入力 $0.75・出力 $3.75/1Mトークン",
+      "deadline": "2026-12-31T23:59:00+09:00",
+      "url": "https://opencode.ai/docs/console/models"
     },
     {
       "service": "ChatGPT",
