@@ -1,13 +1,6 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "campaigns": [
-    {
-      "service": "Claude",
-      "title": "上限リセット1回分",
-      "detail": "対象プランの既存契約者向け。設定＞使用量から使うと5時間枠と週間枠がゼロに戻る",
-      "deadline": "2026-12-25T16:59:00+09:00",
-      "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
-    },
     {
       "service": "OpenCode",
       "title": "Jev 1.16 が50%オフ",
@@ -28,6 +21,13 @@
       "detail": "PlusとBusiness Standard向けホリデー体験。初回利用から7日ごとにリセット、12月26日までの初回利用で2回分",
       "deadline": "2027-01-03T03:00:00+09:00",
       "url": "https://help.openai.com/ja-jp/articles/20001753-skydive-holiday-promo"
+    },
+    {
+      "service": "ChatGPT",
+      "title": "Devinが30日無料（$200クレジット）",
+      "detail": "有料ChatGPTプラン（Go・Plus・Pro等）とGitHubを接続するとDevin Cloudクレジット$200分が引き換えから30日間有効。カード不要、数量限定、引き換え期限1月3日（時刻未発表）。モデル利用分は自分のChatGPT枠を消費",
+      "deadline": "2027-01-03T23:59:00+09:00",
+      "url": "https://docs.devin.ai/admin/billing/chatgpt"
     },
     {
       "service": "Claude",
