@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "campaigns": [
     {
       "service": "OpenCode",
@@ -35,6 +35,13 @@
       "detail": "Pro・Max・Ultra・Team・席単位Enterpriseで利用量が半分カウント。自動適用",
       "deadline": "2027-01-04T09:00:00+09:00",
       "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+    },
+    {
+      "service": "Claude",
+      "title": "Duetに週$500クレジット",
+      "detail": "Pro・Max・Ultra・Team向け。Claude Duetを開くと自動適用され、プラン上限より先に消費。未使用分は週次リセットで失効、24時間$75上限の場合あり。残高はSettings > Usage（web）",
+      "deadline": "2027-01-09T16:59:00+09:00",
+      "url": "https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer"
     },
     {
       "service": "Gemini",
