@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "campaigns": [
     {
       "service": "OpenCode",
@@ -49,6 +49,13 @@
       "detail": "個人向けGoogle AI Ultra契約者は指定コーディングエージェントで別枠の月間利用枠を使えるパイロット中",
       "deadline": "2027-01-09T23:59:00+09:00",
       "url": ""
+    },
+    {
+      "service": "Claude",
+      "title": "Fableリセット1〜3回分",
+      "detail": "2026年11月9日より前に有料請求があったMax・Ultra等が対象。契約期間に応じて1〜3回、週次上限のFable使用分が戻る。Settings > Usageで手動使用",
+      "deadline": "2027-03-09T16:59:00+09:00",
+      "url": "https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers"
     }
   ]
 }
