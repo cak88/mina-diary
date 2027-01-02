@@ -537,7 +537,14 @@ def watch_day_page(date: str, entries: list) -> str:
         if url.startswith("https://"):
             title = f'<a href="{html.escape(url)}">{title}</a>'
         topics = e.get("topics") or ([e["summary"]] if e.get("summary") else [])
-        items = "".join(f"<li>{html.escape(str(t))}</li>" for t in topics)
+        # topics内の [表示](https://...) はリンクにする（リファレンスにリンク、2027-01-02 caki）
+        def topic_html(t):
+            return re.sub(
+                r"\[([^\]]+)\]\((https://[^)\s]+)\)",
+                lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>',
+                html.escape(str(t)),
+            )
+        items = "".join(f"<li>{topic_html(t)}</li>" for t in topics)
         rows.append(
             f'<p><span class="camp-svc">{html.escape(str(e.get("project", "")))}</span> '
             f"<strong>{title}</strong>（{html.escape(str(e.get('kind', '')))}）</p>"
